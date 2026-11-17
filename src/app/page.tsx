@@ -11,9 +11,7 @@ import SocialSection from "@/components/sections/SocialSection";
 import InstallCTASection from "@/components/sections/InstallCTASection";
 import Footer from "@/components/Footer";
 import { siteMeta } from "@/content/copy";
-
-const CHROME_STORE_URL =
-  "https://chromewebstore.google.com/detail/retop/algmeibfbkahhjjgfkiifdnfcoomiigc?pli=1";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: siteMeta.title,
@@ -28,8 +26,8 @@ export default function RetopHome() {
       />
 
       <div className="flex flex-col items-center w-full">
-        <Navbar chromeStoreUrl={CHROME_STORE_URL} />
-        <HeroSection chromeStoreUrl={CHROME_STORE_URL} />
+        <Navbar chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
+        <HeroSection chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
         <DashboardSection chromeStoreUrl={CHROME_STORE_URL} />
         <FeaturesSection />
         <ThemesSection />
@@ -37,8 +35,8 @@ export default function RetopHome() {
         <CalendarSection />
         <OmniboxSection />
         <SocialSection />
-        <InstallCTASection chromeStoreUrl={CHROME_STORE_URL} />
-        <Footer chromeStoreUrl={CHROME_STORE_URL} />
+        <InstallCTASection chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
+        <Footer chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
       </div>
     </main>
   );

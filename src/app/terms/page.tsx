@@ -5,9 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 import { termsCopy } from "@/content/copy";
-
-const CHROME_STORE_URL =
-  "https://chromewebstore.google.com/detail/retop/algmeibfbkahhjjgfkiifdnfcoomiigc?pli=1";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 export default function TermsPage() {
   useEffect(() => {
@@ -19,7 +17,7 @@ export default function TermsPage() {
         className="fixed inset-0 w-full h-dvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}
       />
-      <Navbar chromeStoreUrl={CHROME_STORE_URL} animate={false} />
+      <Navbar chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} animate={false} />
 
       <section className="relative w-full max-w-3xl px-6 md:px-12 pt-48 pb-32 z-20 flex flex-col gap-6 text-(--text-main)">
         <div>
@@ -51,7 +49,7 @@ export default function TermsPage() {
         </div>
       </section>
 
-      <Footer chromeStoreUrl={CHROME_STORE_URL} />
+      <Footer chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
     </main>
   );
 }

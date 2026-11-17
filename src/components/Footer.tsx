@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Extension,
-  OpenInNew,
-  Code,
-} from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { footerCopy } from "@/content/copy";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 interface FooterProps {
-  chromeStoreUrl: string;
+  chromeStoreUrl?: string;
+  firefoxAddonUrl?: string;
 }
 
-export default function Footer({ chromeStoreUrl }: FooterProps) {
+export default function Footer({
+  chromeStoreUrl = CHROME_STORE_URL,
+  firefoxAddonUrl = FIREFOX_ADDON_URL,
+}: FooterProps) {
   return (
     <footer className="w-full max-w-[100rem] mx-auto text-(--text-main) py-16 md:py-24 px-4 sm:px-8 md:px-16 lg:px-24 flex flex-col md:flex-row justify-between gap-12 sm:gap-16 relative z-20">
       {/* Brand Column */}
@@ -23,14 +24,14 @@ export default function Footer({ chromeStoreUrl }: FooterProps) {
               '"wdth" var(--wdth, 151), "wght" var(--wght, 800), "GRAD" 100, "ROND" 100, "slnt" -10',
           }}
         >
-          retop
+          {footerCopy.brand}
         </h1>
         <div className="flex flex-col gap-4">
           <p className="text-sm text-(--text-main) opacity-90 font-medium leading-relaxed">
-            uni portal made better.
+            {footerCopy.tagline}
           </p>
           <p className="text-xs text-(--text-muted) font-medium leading-relaxed max-w-md">
-            retop is not affiliated with, endorsed by, or connected to Vellore Institute of Technology. VTOP™ is a registered trademark of Vellore Institute of Technology.
+            {footerCopy.disclaimer}
           </p>
         </div>
       </div>
@@ -40,23 +41,26 @@ export default function Footer({ chromeStoreUrl }: FooterProps) {
         
         {/* Legal */}
         <div className="flex flex-col gap-5">
-          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">Legal stuff</span>
+          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">{footerCopy.legalHeading}</span>
           <Link href="/privacy" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            Privacy policy
+            {footerCopy.privacyLink}
           </Link>
           <Link href="/terms" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            Terms of use
+            {footerCopy.termsLink}
           </Link>
         </div>
 
         {/* Resources */}
         <div className="flex flex-col gap-5">
-          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">Resources</span>
+          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">{footerCopy.resourcesHeading}</span>
           <a href={chromeStoreUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            Web Store
+            {footerCopy.chromeStoreLink}
           </a>
-          <a href="https://github.com/vtop-retop" target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            GitHub
+          <a href={firefoxAddonUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
+            {footerCopy.firefoxAddonLink}
+          </a>
+          <a href="https://github.com/lavan8t/retop" target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
+            {footerCopy.githubLink}
           </a>
         </div>
 

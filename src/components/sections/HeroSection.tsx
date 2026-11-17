@@ -1,22 +1,26 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import Image from "next/image";
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { DashboardMockup } from "@/components/DashboardMockup";
-import { Extension, CloudOff, ArrowForward } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { ChromeIcon, FirefoxIcon } from "@/components/icons/BrowserIcons";
 import { useBrowserDetection } from "@/hooks/useBrowserDetection";
 import { useExtensionDetection } from "@/hooks/useExtensionDetection";
 import { heroCopy } from "@/content/copy";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 gsap.registerPlugin(useGSAP);
 
 interface HeroSectionProps {
-  chromeStoreUrl: string;
+  chromeStoreUrl?: string;
+  firefoxAddonUrl?: string;
 }
 
-export default function HeroSection({ chromeStoreUrl }: HeroSectionProps) {
+export default function HeroSection({
+  chromeStoreUrl = CHROME_STORE_URL,
+  firefoxAddonUrl = FIREFOX_ADDON_URL,
+}: HeroSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
   const logoRef = useRef<HTMLHeadingElement>(null);
   const subtextRef = useRef<HTMLParagraphElement>(null);
@@ -25,8 +29,18 @@ export default function HeroSection({ chromeStoreUrl }: HeroSectionProps) {
   const ctaSubtextRef = useRef<HTMLDivElement>(null);
   const mockupRef = useRef<HTMLDivElement>(null);
 
-  const { browserName, isSupported } = useBrowserDetection();
+  const { browserName, isSupported, isFirefox } = useBrowserDetection();
   const isExtInstalled = useExtensionDetection();
+
+  const primaryUrl = isFirefox ? firefoxAddonUrl : chromeStoreUrl;
+  const primaryLabel = isFirefox
+    ? heroCopy.ctaInstallFirefox
+    : browserName && ["Edge", "Brave", "Opera", "Vivaldi"].includes(browserName)
+    ? `Add to ${browserName}`
+    : heroCopy.ctaInstallChrome;
+
+  const secondaryUrl = isFirefox ? chromeStoreUrl : firefoxAddonUrl;
+  const secondaryLabel = isFirefox ? heroCopy.ctaInstallChrome : heroCopy.ctaInstallFirefox;
 
   useGSAP(
     () => {
@@ -129,7 +143,7 @@ export default function HeroSection({ chromeStoreUrl }: HeroSectionProps) {
 
           <div
             ref={ctaRef}
-            className="opacity-0 flex flex-col sm:flex-row items-center justify-center gap-4 mt-2 w-full max-w-xl"
+            className="opacity-0 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2 w-full max-w-xl"
           >
             {isExtInstalled ? (
               <a
@@ -140,20 +154,35 @@ export default function HeroSection({ chromeStoreUrl }: HeroSectionProps) {
                 <span className="text-base md:text-lg" style={{ fontVariationSettings: '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100' }}>{heroCopy.ctaOpen}</span>
               </a>
             ) : (
-              <a
-                href={isSupported ? chromeStoreUrl : "#"}
-                target={isSupported ? "_blank" : "_self"}
-                rel="noopener noreferrer"
-                id="hero-cta"
-                className={`flex items-center justify-center gap-2 sm:gap-3 bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out max-w-full text-center ${
-                  !isSupported ? "opacity-50 pointer-events-none grayscale" : ""
-                }`}
-              >
-                <Extension className="text-current text-2xl" />
-                <span className="mt-0.5">
-                  {isSupported ? heroCopy.ctaInstall : heroCopy.ctaUnsupported}
-                </span>
-              </a>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full">
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="hero-cta"
+                  className="flex items-center justify-center gap-2.5 bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center shadow-md cursor-pointer"
+                >
+                  {isFirefox ? (
+                    <FirefoxIcon className="w-5 h-5 shrink-0" />
+                  ) : (
+                    <ChromeIcon className="w-5 h-5 shrink-0" />
+                  )}
+                  <span className="mt-0.5">{primaryLabel}</span>
+                </a>
+                <a
+                  href={secondaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 bg-(--bg-card) text-(--text-main) border border-(--border-subtle) hover:border-(--accent) px-6 sm:px-8 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center cursor-pointer"
+                >
+                  {isFirefox ? (
+                    <ChromeIcon className="w-5 h-5 shrink-0" />
+                  ) : (
+                    <FirefoxIcon className="w-5 h-5 shrink-0" />
+                  )}
+                  <span className="mt-0.5">{secondaryLabel}</span>
+                </a>
+              </div>
             )}
           </div>
         </div>

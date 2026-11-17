@@ -1,21 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Extension, CloudOff, ArrowForward } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { ChromeIcon, FirefoxIcon } from "@/components/icons/BrowserIcons";
 import { useBrowserDetection } from "@/hooks/useBrowserDetection";
 import { useExtensionDetection } from "@/hooks/useExtensionDetection";
-
 import { installCtaCopy } from "@/content/copy";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 interface InstallCTASectionProps {
-  chromeStoreUrl: string;
+  chromeStoreUrl?: string;
+  firefoxAddonUrl?: string;
 }
 
 export default function InstallCTASection({
-  chromeStoreUrl,
+  chromeStoreUrl = CHROME_STORE_URL,
+  firefoxAddonUrl = FIREFOX_ADDON_URL,
 }: InstallCTASectionProps) {
-  const { browserName, isSupported } = useBrowserDetection();
+  const { browserName, isSupported, isFirefox } = useBrowserDetection();
   const isExtInstalled = useExtensionDetection();
+
+  const primaryUrl = isFirefox ? firefoxAddonUrl : chromeStoreUrl;
+  const primaryLabel = isFirefox
+    ? installCtaCopy.ctaInstallFirefox
+    : browserName && ["Edge", "Brave", "Opera", "Vivaldi"].includes(browserName)
+    ? `Add to ${browserName}`
+    : installCtaCopy.ctaInstallChrome;
+
+  const secondaryUrl = isFirefox ? chromeStoreUrl : firefoxAddonUrl;
+  const secondaryLabel = isFirefox ? installCtaCopy.ctaInstallChrome : installCtaCopy.ctaInstallFirefox;
 
   return (
     <section className="relative w-full max-w-[95rem] px-4 sm:px-6 md:px-12 mx-auto pt-16 md:pt-24 pb-16 md:pb-32 flex flex-col items-center z-20 overflow-hidden">
@@ -28,7 +39,7 @@ export default function InstallCTASection({
             <span className="text-(--accent)">{installCtaCopy.headingLine2}</span>
           </h2>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-2 sm:mt-4 w-full">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-2 sm:mt-4 w-full">
             {isExtInstalled ? (
               <a
                 href="/u/0/home"
@@ -38,20 +49,35 @@ export default function InstallCTASection({
                 <span className="text-base sm:text-lg" style={{ fontVariationSettings: '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100' }}>{installCtaCopy.ctaOpen}</span>
               </a>
             ) : (
-              <a
-                href={isSupported ? chromeStoreUrl : "#"}
-                target={isSupported ? "_blank" : "_self"}
-                rel="noopener noreferrer"
-                id="bottom-cta"
-                className={`flex items-center justify-center gap-2 sm:gap-3 bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:opacity-90 transition-all duration-150 ease-out text-center max-w-full ${
-                  !isSupported ? "opacity-50 pointer-events-none grayscale" : ""
-                }`}
-              >
-                <Extension className="text-current text-2xl" />
-                <span className="mt-0.5">
-                  {isSupported ? installCtaCopy.ctaInstall : installCtaCopy.ctaUnsupported}
-                </span>
-              </a>
+              <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full">
+                <a
+                  href={primaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="bottom-cta"
+                  className="flex items-center justify-center gap-2.5 bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:opacity-90 transition-all duration-150 ease-out text-center w-full sm:w-auto shadow-md cursor-pointer"
+                >
+                  {isFirefox ? (
+                    <FirefoxIcon className="w-5 h-5 shrink-0" />
+                  ) : (
+                    <ChromeIcon className="w-5 h-5 shrink-0" />
+                  )}
+                  <span className="mt-0.5">{primaryLabel}</span>
+                </a>
+                <a
+                  href={secondaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2.5 bg-(--bg-card) text-(--text-main) border border-(--border-subtle) hover:border-(--accent) px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-base sm:text-lg hover:opacity-90 transition-all duration-150 ease-out text-center w-full sm:w-auto cursor-pointer"
+                >
+                  {isFirefox ? (
+                    <ChromeIcon className="w-5 h-5 shrink-0" />
+                  ) : (
+                    <FirefoxIcon className="w-5 h-5 shrink-0" />
+                  )}
+                  <span className="mt-0.5">{secondaryLabel}</span>
+                </a>
+              </div>
             )}
           </div>
         </div>

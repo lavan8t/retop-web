@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useExtensionDetection } from "@/hooks/useExtensionDetection";
-
-const CHROME_STORE_URL =
-  "https://chromewebstore.google.com/detail/retop/algmeibfbkahhjjgfkiifdnfcoomiigc?pli=1";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 // The Google Form that keeps the answers. No backend of our own.
 const FORM_URL =
@@ -80,10 +78,10 @@ export default function DisablePage() {
         className="fixed inset-0 w-full h-dvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}
       />
-      <Navbar chromeStoreUrl={CHROME_STORE_URL} animate={false} />
+      <Navbar chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} animate={false} />
 
-      <section className="relative w-full max-w-2xl px-6 md:px-12 pt-40 pb-24 z-20 flex flex-col gap-10 text-center">
-        <div className="flex flex-col gap-4 items-center">
+      <section className="relative w-full max-w-5xl px-4 sm:px-6 md:px-12 pt-36 md:pt-44 pb-24 z-20 flex flex-col gap-10 sm:gap-12 items-center">
+        <div className="flex flex-col gap-4 items-center text-center max-w-2xl">
           <h1
             className="font-hero-base text-5xl md:text-6xl text-(--text-main) select-none leading-none"
             style={{
@@ -93,96 +91,123 @@ export default function DisablePage() {
           >
             retop is off
           </h1>
-          <p className="text-(--text-muted) font-medium leading-relaxed max-w-xl">
+          <p className="text-(--text-muted) font-medium leading-relaxed">
             You turned retop off from the VTOP sign-in page, so VTOP is back to
             the way the university made it. Nothing was deleted. Your cached
             timetable, attendance and marks are still on this device.
           </p>
         </div>
 
-        <div className="bg-(--bg-card) border border-(--border-subtle) rounded-3xl p-6 sm:p-8 flex flex-col gap-6 text-left">
-          <div className="flex flex-col gap-2 text-center">
-            <h2 className="font-title-base text-2xl text-(--text-main)">
-              What went wrong?
-            </h2>
-            <p className="text-sm text-(--text-muted) font-medium">
-              One tap is enough. It goes straight to us.
-            </p>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-start w-full">
+          {/* Left Column: Feedback Card */}
+          <div className="bg-(--bg-card) border border-(--border-subtle) rounded-3xl p-6 sm:p-8 flex flex-col gap-6 text-left">
+            <div className="flex flex-col gap-1.5 text-left">
+              <h2 className="font-title-base text-2xl text-(--text-main)">
+                What went wrong?
+              </h2>
+              <p className="text-sm text-(--text-muted) font-medium">
+                One tap is enough. It goes straight to us.
+              </p>
+            </div>
+
+            <form onSubmit={submitFeedback} className="flex flex-col gap-5">
+              <div className="flex flex-col gap-1">
+                {REASONS.map((r) => (
+                  <label
+                    key={r.value}
+                    className="group flex items-center justify-start gap-3.5 py-2 px-1 text-sm sm:text-base cursor-pointer select-none transition-colors duration-150"
+                  >
+                    <input
+                      type="radio"
+                      name="reason"
+                      value={r.value}
+                      checked={reason === r.value}
+                      onChange={() => setReason(r.value)}
+                      className="sr-only"
+                    />
+                    <div
+                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-all duration-150 ${
+                        reason === r.value
+                          ? "border-(--accent)"
+                          : "border-(--border-subtle) group-hover:border-(--text-muted)"
+                      }`}
+                    >
+                      <div
+                        className={`w-2.5 h-2.5 rounded-full bg-(--accent) transition-all duration-150 ${
+                          reason === r.value ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                        }`}
+                      />
+                    </div>
+                    <span
+                      className={`transition-colors duration-150 ${
+                        reason === r.value
+                          ? "text-(--text-main) font-semibold"
+                          : "text-(--text-muted) group-hover:text-(--text-main) font-medium"
+                      }`}
+                    >
+                      {r.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              <textarea
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                rows={4}
+                placeholder="Tell us what happened (optional)"
+                spellCheck={false}
+                autoCorrect="off"
+                autoCapitalize="off"
+                autoComplete="off"
+                className="w-full bg-(--bg-surface) border border-(--border-subtle) rounded-2xl px-4 py-3 text-sm text-(--text-main) font-medium placeholder:text-(--text-muted) focus:outline-none focus:border-(--accent) resize-y transition-colors"
+              />
+
+              <div className="flex flex-col items-start gap-3">
+                <button
+                  type="submit"
+                  disabled={!reason}
+                  className="bg-(--accent) text-(--on-accent) px-7 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  Send feedback
+                </button>
+                {sent && (
+                  <p className="text-sm text-(--accent) font-bold">Thanks, we got it.</p>
+                )}
+              </div>
+            </form>
           </div>
 
-          <form onSubmit={submitFeedback} className="flex flex-col gap-5">
-            <div className="flex flex-col gap-3">
-              {REASONS.map((r) => (
-                <label
-                  key={r.value}
-                  className="flex items-center justify-center gap-3 text-sm sm:text-base text-(--text-main) font-medium cursor-pointer"
-                >
-                  <input
-                    type="radio"
-                    name="reason"
-                    value={r.value}
-                    checked={reason === r.value}
-                    onChange={() => setReason(r.value)}
-                    className="w-4 h-4 accent-(--accent) shrink-0"
-                  />
-                  {r.label}
-                </label>
-              ))}
+          {/* Right Column: Re-enable Card */}
+          <div className="bg-(--bg-card) border border-(--border-subtle) rounded-3xl p-6 sm:p-8 flex flex-col gap-5 text-left items-start">
+            <div className="flex flex-col gap-1.5">
+              <h2 className="font-title-base text-2xl text-(--text-main)">
+                Want retop back?
+              </h2>
+              <p className="text-sm text-(--text-muted) font-medium leading-relaxed">
+                Turn it on again with one tap. You can also re-enable the extension
+                from your browser&apos;s extensions page.
+              </p>
             </div>
-
-            <textarea
-              value={details}
-              onChange={(e) => setDetails(e.target.value)}
-              rows={4}
-              placeholder="Tell us what happened (optional)"
-              spellCheck={false}
-              autoCorrect="off"
-              autoCapitalize="off"
-              autoComplete="off"
-              className="w-full bg-(--bg-surface) border border-(--border-subtle) rounded-2xl px-4 py-3 text-sm text-(--text-main) font-medium placeholder:text-(--text-muted) focus:outline-none focus:border-(--accent) resize-y"
-            />
-
-            <div className="flex flex-col items-center gap-3">
-              <button
-                type="submit"
-                disabled={!reason}
-                className="bg-(--accent) text-(--on-accent) px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
-              >
-                Send feedback
-              </button>
-              {sent && (
-                <p className="text-sm text-(--accent) font-bold">Thanks, we got it.</p>
-              )}
-            </div>
-          </form>
-        </div>
-
-        <div className="bg-(--bg-card) border border-(--border-subtle) rounded-3xl p-6 sm:p-8 flex flex-col gap-4 items-center text-center">
-          <h2 className="font-title-base text-2xl text-(--text-main)">
-            Want retop back?
-          </h2>
-          <p className="text-sm text-(--text-muted) font-medium max-w-md">
-            Turn it on again with one tap. You can also re-enable the extension
-            from your browser&apos;s extensions page.
-          </p>
-          <button
-            type="button"
-            onClick={turnRetopBackOn}
-            className="bg-(--accent) text-(--on-accent) px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
-          >
-            Turn retop back on
-          </button>
-          {restored && (
-            <p className="text-sm text-(--accent) font-bold">
-              {isExtInstalled
-                ? "retop is back on. Reload the VTOP tab."
-                : "Install the retop extension, then reload the VTOP tab."}
-            </p>
-          )}
+            <button
+              type="button"
+              onClick={turnRetopBackOn}
+              className="bg-(--accent) text-(--on-accent) px-7 py-3 rounded-full font-bold text-sm hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              Turn retop back on
+            </button>
+            {restored && (
+              <p className="text-sm text-(--accent) font-bold">
+                {isExtInstalled
+                  ? "retop is back on. Reload the VTOP tab."
+                  : "Install the retop extension, then reload the VTOP tab."}
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
-      <Footer chromeStoreUrl={CHROME_STORE_URL} />
+      <Footer chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} />
     </main>
   );
 }

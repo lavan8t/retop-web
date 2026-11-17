@@ -24,6 +24,8 @@ export const heroCopy = {
   description:
     "A browser extension that replaces the university portal with a clean, fast dashboard. No separate account, no cloud relay, and zero tracking. Built by VIT students.",
   ctaInstall: "Install retop",
+  ctaInstallChrome: "Add to Chrome",
+  ctaInstallFirefox: "Add to Firefox",
   ctaOpen: "Go to retop",
   ctaUnsupported: "Browser unsupported",
 };
@@ -197,6 +199,8 @@ export const installCtaCopy = {
   headingLine1: "Fix your VTOP today.",
   headingLine2: "Built for speed.",
   ctaInstall: "Install retop",
+  ctaInstallChrome: "Add to Chrome",
+  ctaInstallFirefox: "Add to Firefox",
   ctaOpen: "Go to retop",
   ctaUnsupported: "Browser unsupported",
   checklist: [
@@ -213,40 +217,92 @@ export const footerCopy = {
   tagline: "A modern frontend for VTOP.",
   disclaimer:
     "retop is an independent community project, not affiliated with or endorsed by Vellore Institute of Technology. VTOP is a trademark of Vellore Institute of Technology.",
-  legalHeading: "Legal",
+  legalHeading: "Legal stuff",
   privacyLink: "Privacy policy",
   termsLink: "Terms of use",
-  resourcesHeading: "Links",
-  webStoreLink: "Chrome Web Store",
-  githubLink: "GitHub repository",
+  resourcesHeading: "Resources",
+  chromeStoreLink: "Chrome Web Store",
+  firefoxAddonLink: "Firefox Add-ons",
+  githubLink: "GitHub",
 };
 
 export const privacyCopy = {
   title: "Privacy policy",
-  lastUpdated: "Revision from July 4, 2026.",
+  lastUpdated: "Revision from November 16, 2026.",
   sections: [
     {
-      title: "Your data stays on your machine",
-      body: "retop does not collect, transmit, or sell your data. Everything required for the extension to work is stored strictly on your local browser profile. Neither the maintainers nor any third parties have access to your credentials or academic records.",
+      title: "Overview and scope",
+      paragraphs: [
+        "retop encompasses the retop browser extension and the retop Android mobile application. retop is an independent, open-source academic utility built for students of Vellore Institute of Technology (VIT).",
+        "retop is designed offline-first. Communication occurs directly between your device and official university services (VTOP). retop operates zero intermediate servers, zero proxy backends, and zero centralized cloud databases to intercept or store your credentials or academic data.",
+      ],
     },
     {
-      title: "Zero analytics",
-      body: "There is no telemetry, tracking pixel, or analytics script in retop. We do not know when you use the extension, what pages you visit, or what grades you have.",
+      title: "Local academic and campus data",
+      body: "All student registration data, academic profile information, course history, timetables, marks, attendance percentages, and laundry tokens (Chota Dhobi) fetched from university systems are stored strictly within local device storage (Android DataStore and Room database, or local browser extension storage). Neither the maintainers nor any third parties have access to your credentials or academic records.",
     },
     {
-      title: "Third-party services",
-      body: "retop runs locally in your browser and communicates directly with university servers. No intermediate servers or third-party APIs process your traffic.",
+      title: "Google Drive cloud backup and restore",
+      paragraphs: [
+        "The retop Android app provides an optional, user-initiated cloud backup and restore feature using Google Drive to prevent historical semester records from being lost when university portals purge old data.",
+        "When you sign in with Google to enable backup and restore, retop requests access to the following:",
+      ],
+      items: [
+        "Google Account Identity (Email address and basic profile): Used solely to identify your backup account and confirm that only personal Google accounts (@gmail.com) are used for backups. Institutional accounts (@vitstudent.ac.in) are not used for personal cloud backups.",
+        "Google Drive Application Data Folder (scope: https://www.googleapis.com/auth/drive.appdata): Used solely to create, read, update, and delete retop's application backup archive (retop_backup.json), which contains your serialized academic catalogs, semester records, and laundry logs.",
+      ],
+    },
+    {
+      title: "Google Drive AppData restricted scope disclosure",
+      paragraphs: [
+        "retop requests access strictly to Google Drive's dedicated Application Data folder (spaces=appDataFolder).",
+        "Zero access to personal Drive files: retop cannot, does not, and will never access, view, list, read, edit, or delete any of your personal Google Drive files, folders, photos, spreadsheets, documents, or presentations. Access is strictly sandboxed by Google Drive to only the backup file created by retop itself.",
+        "Manual and opt-in only: Cloud backup and restore are never performed silently in the background. Operations are executed solely upon explicit user action when tapping 'Backup Now' or 'Restore Now'.",
+      ],
+    },
+    {
+      title: "Zero data selling, advertising, or AI training",
+      items: [
+        "Zero sale of data: retop does not sell, rent, monetize, or trade any personal data, academic data, or Google user data under any circumstances.",
+        "Zero third-party transfers: retop does not transfer or share your Google user data or academic data with any third-party servers, advertisers, or data brokers. Backup data travels directly and securely between your device and Google's official Drive API endpoints (https://www.googleapis.com/drive/v3/).",
+        "Zero advertising: retop contains no advertisements or tracking pixels. Google user data is never used for serving advertisements or behavioral retargeting.",
+        "Zero AI/ML training: retop does not use Google user data or academic data to train, fine-tune, or develop artificial intelligence (AI) or machine learning (ML) models.",
+      ],
+    },
+    {
+      title: "Google API Services User Data Policy compliance",
+      body: "retop's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements (https://developers.google.com/terms/api-services-user-data-policy).",
+    },
+    {
+      title: "Data retention, control, and deletion",
+      paragraphs: [
+        "You have complete control over your data at all times:",
+      ],
+      items: [
+        "Deleting cloud backups: You can permanently delete your Google Drive backup file at any time directly within the retop Android app by selecting 'Delete Cloud Backup' in Settings.",
+        "Revoking Google access: You can disconnect retop and revoke its access at any time through Google Account Permissions (https://myaccount.google.com/permissions). Selecting 'Remove Access' immediately revokes all authorization.",
+        "Deleting local data: You can delete all locally cached academic and laundry data at any time by clearing application storage in Android Settings or uninstalling the app.",
+      ],
+    },
+    {
+      title: "Security",
+      body: "All network communications between retop and university servers, as well as between retop and Google Drive APIs, are protected with Transport Layer Security (TLS/HTTPS). retop never includes your VTOP portal password or session credentials in any cloud backup.",
+    },
+    {
+      title: "Zero analytics and telemetry",
+      body: "There is no telemetry, analytics script, crash reporting tracker, or advertising SDK in retop. We do not know when you use the app, what pages you visit, or what grades you have.",
     },
     {
       title: "No affiliation with VIT",
       body: "retop is an independent community project. It is not affiliated with, endorsed by, or connected to Vellore Institute of Technology. VTOP is a registered trademark of Vellore Institute of Technology.",
     },
     {
-      title: "Policy updates",
-      body: "Any updates to this policy will appear directly in this repository. Continuing to use retop after updates means you accept the revised terms.",
+      title: "Contact and inquiries",
+      body: "If you have questions regarding this privacy policy, data practices, or need assistance, contact the developer at devs.kreativ@gmail.com or visit the project on GitHub at https://github.com/lavan8t/retop.",
     },
   ],
 };
+
 
 export const termsCopy = {
   title: "Terms of use",

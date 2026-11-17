@@ -11,20 +11,25 @@ import {
 import { useBrowserDetection } from "@/hooks/useBrowserDetection";
 import { useExtensionDetection } from "@/hooks/useExtensionDetection";
 import { navbarCopy } from "@/content/copy";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 gsap.registerPlugin(useGSAP);
 
 interface NavbarProps {
-  chromeStoreUrl: string;
+  chromeStoreUrl?: string;
+  firefoxAddonUrl?: string;
   animate?: boolean;
 }
 
 export default function Navbar({
-  chromeStoreUrl,
+  chromeStoreUrl = CHROME_STORE_URL,
+  firefoxAddonUrl = FIREFOX_ADDON_URL,
 }: NavbarProps) {
   const navRef = useRef<HTMLElement>(null);
-  const { isSupported } = useBrowserDetection();
+  const { isSupported, isFirefox, storeUrl } = useBrowserDetection();
   const isExtInstalled = useExtensionDetection();
+
+  const installHref = isFirefox ? firefoxAddonUrl : (storeUrl || chromeStoreUrl);
 
   return (
     <nav
@@ -58,17 +63,15 @@ export default function Navbar({
           </a>
         ) : (
           <a
-            href={isSupported ? chromeStoreUrl : "#"}
-            target={isSupported ? "_blank" : "_self"}
+            href={isSupported ? installHref : chromeStoreUrl}
+            target="_blank"
             rel="noreferrer"
             id="nav-cta"
-            className={`flex items-center gap-1.5 sm:gap-2 bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:opacity-90 transition-all duration-150 ease-out group ${
-              !isSupported ? "opacity-50 pointer-events-none grayscale" : ""
-            }`}
+            className="flex items-center gap-1.5 sm:gap-2 bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:opacity-90 transition-all duration-150 ease-out group"
           >
             <Extension className="text-current w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             <span className="mt-0.5 whitespace-nowrap">
-              {isSupported ? navbarCopy.installExtension : navbarCopy.unsupportedBrowser}
+              {navbarCopy.installExtension}
             </span>
           </a>
         )}

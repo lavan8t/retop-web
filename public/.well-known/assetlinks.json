@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kd.retop",
+      "sha256_cert_fingerprints": [
+        "87:28:61:76:C5:46:4A:5B:31:B2:A7:95:BF:DA:28:C2:94:74:64:1B:DE:08:89:88:0E:83:34:6E:A3:AD:C2:E0",
+        "49:06:DD:DE:49:74:40:3E:88:ED:2F:24:02:F0:EB:E8:62:8C:90:4C:0D:3D:21:D8:14:FF:A0:D7:57:F3:FC:85"
+      ]
+    }
+  }
+]
