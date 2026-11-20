@@ -7,7 +7,7 @@
 export const siteMeta = {
   title: "retop | A modern frontend for VTOP",
   description:
-    "A fast, clean browser extension for VTOP. Instant timetable, attendance numbers, marks breakdown, and calendar export.",
+    "A fast, clean browser extension and Android app for VTOP. Instant timetable, attendance numbers, marks breakdown, and calendar export.",
 };
 
 export const navbarCopy = {
@@ -195,6 +195,49 @@ export const socialCopy = {
   quoteContext: "3rd Year, CSE, Chennai Campus",
 };
 
+export const mobileAppCopy = {
+  eyebrow: "Android app",
+  headlineLine1: "Your semester.",
+  headlineLine2: "In your pocket.",
+  description:
+    "The full retop dashboard on your phone. Timetable, attendance, marks, and campus tools, in one place and ready when you need them.",
+  cta: "Get it on Google Play",
+  secondaryCta: "Open source on GitHub",
+  footnote: "Free on Android. No ads, no tracking.",
+  features: [
+    {
+      id: "offline",
+      title: "Works offline",
+      description:
+        "Your timetable, attendance, and marks are stored on your device. Open them even when campus Wi-Fi gives up.",
+    },
+    {
+      id: "backup",
+      title: "Backup you control",
+      description:
+        "Save your semester history to your own Google Drive. A daily backup runs around 3:00 AM IST by default and can be turned off in Settings.",
+    },
+    {
+      id: "alerts",
+      title: "A head start on the day",
+      description:
+        "Class alerts and a clean schedule put your next lecture in view before you leave the room.",
+    },
+    {
+      id: "laundry",
+      title: "Laundry in the same app",
+      description:
+        "Chota Dhobi tokens and machine status sit beside your timetable, so one app covers the day.",
+    },
+    {
+      id: "circles",
+      title: "Circles with friends",
+      description:
+        "See when your friends are free and line up your schedules without group chats.",
+    },
+  ],
+};
+
 export const installCtaCopy = {
   headingLine1: "Fix your VTOP today.",
   headingLine2: "Built for speed.",
@@ -223,18 +266,35 @@ export const footerCopy = {
   resourcesHeading: "Resources",
   chromeStoreLink: "Chrome Web Store",
   firefoxAddonLink: "Firefox Add-ons",
+  googlePlayLink: "Google Play",
   githubLink: "GitHub",
 };
 
 export const privacyCopy = {
   title: "Privacy policy",
-  lastUpdated: "Revision from November 16, 2026.",
+  lastUpdated: "Revision from November 20, 2026.",
   sections: [
     {
       title: "Overview and scope",
       paragraphs: [
-        "retop encompasses the retop browser extension and the retop Android mobile application. retop is an independent, open-source academic utility built for students of Vellore Institute of Technology (VIT).",
-        "retop is designed offline-first. Communication occurs directly between your device and official university services (VTOP). retop operates zero intermediate servers, zero proxy backends, and zero centralized cloud databases to intercept or store your credentials or academic data.",
+        "retop encompasses the retop browser extension, the retop Android app, and this website. retop is an independent, open-source academic utility built for students of Vellore Institute of Technology (VIT).",
+        "retop operates no servers of its own. Academic data moves directly between your device and VTOP. When you open the portal inside the app, a small proxy runs on your device only, on the 127.0.0.1 loopback address, and shuts down when you are done. It is never hosted on a retop server.",
+        "Some features store data with Google, and only when you enable them: backups in your Google Drive AppData folder, and timetable events in your Google Calendar. Firebase Cloud Messaging holds a token to deliver announcements. Everything else stays on your device.",
+      ],
+    },
+    {
+      title: "What we collect and why",
+      paragraphs: [
+        "retop collects only what a feature you use needs. Most data never leaves the device. The list below shows what is handled, where it goes, who processes it, and why.",
+      ],
+      items: [
+        "Academic and campus data: timetable, marks, attendance, exams, and laundry tokens from VTOP. Local only, handled on your device so the dashboard works offline.",
+        "Google account identity: email address and basic profile. Transmitted to Google when you connect backup. Processor: Google. Used only to identify your backup account.",
+        "Backup archive: an encrypted file in your Google Drive AppData folder. Transmitted to Google Drive only. Processor: Google. Used to restore old semesters when the portal purges them.",
+        "Notification token: a Firebase Cloud Messaging registration token. Transmitted to Firebase. Processor: Google. Used only to deliver app announcements.",
+        "Calendar events: class slots and exams read from local storage and pushed to your primary Google Calendar when sync is on. Processor: Google. Used to keep your schedule in one place.",
+        "Shared timetable bundles: the details you choose to put in a QR code or link. Given directly to the person you share it with, never uploaded to a server.",
+        "Circular text: academic circular PDFs are read on your device with ML Kit. Local only. Used to add holiday and day-order events to your calendar view.",
       ],
     },
     {
@@ -242,14 +302,76 @@ export const privacyCopy = {
       body: "All student registration data, academic profile information, course history, timetables, marks, attendance percentages, and laundry tokens (Chota Dhobi) fetched from university systems are stored strictly within local device storage (Android DataStore and Room database, or local browser extension storage). Neither the maintainers nor any third parties have access to your credentials or academic records.",
     },
     {
-      title: "Google Drive cloud backup and restore",
+      title: "Google account permissions and no retop account",
       paragraphs: [
-        "The retop Android app provides an optional, user-initiated cloud backup and restore feature using Google Drive to prevent historical semester records from being lost when university portals purge old data.",
-        "When you sign in with Google to enable backup and restore, retop requests access to the following:",
+        "retop uses Google Sign-In only to connect the optional backup feature. Signing in never creates a retop account, and retop never sees or handles your Google password.",
+        "Only personal Google accounts (@gmail.com) are used for personal cloud backups. Institutional accounts (@vitstudent.ac.in) are not used for personal backups.",
       ],
       items: [
-        "Google Account Identity (Email address and basic profile): Used solely to identify your backup account and confirm that only personal Google accounts (@gmail.com) are used for backups. Institutional accounts (@vitstudent.ac.in) are not used for personal cloud backups.",
-        "Google Drive Application Data Folder (scope: https://www.googleapis.com/auth/drive.appdata): Used solely to create, read, update, and delete retop's application backup archive (retop_backup.json), which contains your serialized academic catalogs, semester records, and laundry logs.",
+        "Google Account Identity (email address and basic profile): used solely to identify your backup account.",
+        "Google Drive Application Data Folder (scope: https://www.googleapis.com/auth/drive.appdata): used solely to create, read, update, and delete retop's backup archive (retop_backup.json).",
+        "Google Calendar Events (scope: https://www.googleapis.com/auth/calendar.events): used only when you enable one-way calendar sync, to create events on your primary calendar.",
+        "To revoke access, open Google Account Permissions at https://myaccount.google.com/permissions, choose retop, and select Remove Access.",
+      ],
+    },
+    {
+      title: "Google Drive cloud backup and restore",
+      paragraphs: [
+        "The retop Android app backs up your semester history to your own Google Drive so old records survive when university portals purge them.",
+        "A daily backup runs automatically around 3:00 AM IST while you are signed in with a personal Google account, a backup passphrase is set, and your device is online. This is on by default. You can turn it off at any time in Settings, and you can still back up manually with Backup Now. Restore is always manual with Restore Now.",
+        "The backup archive (retop_backup.json) lives only in Google Drive's hidden AppData folder and contains your serialized academic catalogs, semester records, and laundry logs.",
+      ],
+    },
+    {
+      title: "Backup encryption and passphrase",
+      paragraphs: [
+        "Before upload, the backup is encrypted on your device with AES-256 GCM using a passphrase you choose. The key is derived with PBKDF2 and a random salt.",
+        "Your passphrase is never included in the backup and is never sent to retop or any server. It is kept locally, protected by the Android Keystore, and on a new device you must enter it once before you can restore. If you lose it, the backup cannot be recovered, and retop cannot read it for you.",
+        "Your VTOP portal password and session credentials are never written to a backup. Academic records in the archive are encrypted before they leave your device.",
+      ],
+    },
+    {
+      title: "Calendar sync",
+      paragraphs: [
+        "If you enable Google Calendar sync, retop writes your class schedule, holidays, and day-order changes to your primary Google Calendar. Sync runs in the background about every six hours while your device is online and the battery is not low.",
+      ],
+      items: [
+        "Sync is one way: retop reads events from your device and pushes them to Google Calendar. It never reads, edits, or deletes your other calendar events.",
+        "The app requests only the calendar.events scope (https://www.googleapis.com/auth/calendar.events).",
+        "To stop sync, turn it off in Settings. To revoke access, remove retop at https://myaccount.google.com/permissions. Events already created in Google Calendar stay there until you delete them in Google Calendar.",
+      ],
+    },
+    {
+      title: "Notifications via Firebase Cloud Messaging",
+      paragraphs: [
+        "retop uses Firebase Cloud Messaging (FCM) to deliver app announcements. On every app start it obtains an FCM registration token and subscribes to an announcements topic. Firebase, a Google service, is the processor for these notifications, and the token is used for delivery only.",
+      ],
+      items: [
+        "The token is stored locally and is not used for advertising, tracking, or analytics.",
+        "To opt out, turn off notifications for retop in Android Settings or deny the notification permission. To remove the stored token, clear the app's data or uninstall it.",
+      ],
+    },
+    {
+      title: "Circles / sharing with friends",
+      paragraphs: [
+        "Timetable Circles lets you see when friends are free by sharing a timetable bundle through a QR code or link. The bundle can include your registration number, display name, semester, hostel block, class slots with course names and venues, exams, and dated commitments you chose to share.",
+        "Nothing is uploaded for Circles. The data lives in the QR code or link itself, so there is no hosted file that anyone with a link could open. A friend's details enter your app only when you scan their code or import their link, and you are asked to confirm before the import.",
+        "The app also gives you a bundle key that you can pass to a friend separately from the link. Share the link and key only with the person you intend. You can remove a friend in Circles at any time, and clearing the app's data resets your bundle key.",
+      ],
+    },
+    {
+      title: "On-device text recognition",
+      body: "retop reads academic calendar circulars using ML Kit text recognition provided by Google Play Services. Play Services may fetch the recognition model when it is first needed. Recognition runs entirely on your device, and circular PDFs are never uploaded or sent to a server.",
+    },
+    {
+      title: "Biometric and notification permissions",
+      paragraphs: [
+        "If you enable biometric lock, retop uses the Android biometric prompt to unlock the app. Biometric data is handled by the system and never leaves your device or is accessed by retop.",
+      ],
+      items: [
+        "Notification permission: used only to show class reminders and app announcements. You can grant or deny it in Android Settings.",
+        "Do Not Disturb access: used by the focus mode feature to change the phone's interruption setting while a class is in progress, and to restore it afterwards.",
+        "Exact alarm access: used to fire class reminders at the correct time.",
       ],
     },
     {
@@ -257,16 +379,14 @@ export const privacyCopy = {
       paragraphs: [
         "retop requests access strictly to Google Drive's dedicated Application Data folder (spaces=appDataFolder).",
         "Zero access to personal Drive files: retop cannot, does not, and will never access, view, list, read, edit, or delete any of your personal Google Drive files, folders, photos, spreadsheets, documents, or presentations. Access is strictly sandboxed by Google Drive to only the backup file created by retop itself.",
-        "Manual and opt-in only: Cloud backup and restore are never performed silently in the background. Operations are executed solely upon explicit user action when tapping 'Backup Now' or 'Restore Now'.",
+        "Automatic and manual backup: the daily backup runs around 3:00 AM IST only while you are signed in, have a passphrase set, and have not turned it off. Every operation touches only retop's own backup file.",
       ],
     },
     {
-      title: "Zero data selling, advertising, or AI training",
-      items: [
-        "Zero sale of data: retop does not sell, rent, monetize, or trade any personal data, academic data, or Google user data under any circumstances.",
-        "Zero third-party transfers: retop does not transfer or share your Google user data or academic data with any third-party servers, advertisers, or data brokers. Backup data travels directly and securely between your device and Google's official Drive API endpoints (https://www.googleapis.com/drive/v3/).",
-        "Zero advertising: retop contains no advertisements or tracking pixels. Google user data is never used for serving advertisements or behavioral retargeting.",
-        "Zero AI/ML training: retop does not use Google user data or academic data to train, fine-tune, or develop artificial intelligence (AI) or machine learning (ML) models.",
+      title: "Third-party services",
+      paragraphs: [
+        "retop uses a small set of third-party services to deliver features: Google Drive for backups, Google Sign-In for connecting backups, Google Calendar for optional one-way sync, Firebase Cloud Messaging for announcements, Google Play Services for on-device text recognition, Google Play's In-App Update and Install Referrer libraries, and VTOP for your academic data.",
+        "No analytics or crash reporting SDK is included. Your academic records are not sold, and the services above receive data only for the features you enable.",
       ],
     },
     {
@@ -274,23 +394,43 @@ export const privacyCopy = {
       body: "retop's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements (https://developers.google.com/terms/api-services-user-data-policy).",
     },
     {
+      title: "Zero data selling, advertising, or AI training",
+      items: [
+        "Zero sale of data: retop does not sell, rent, monetize, or trade any personal data, academic data, or Google user data under any circumstances.",
+        "Zero advertising: retop contains no advertisements or tracking pixels. Google user data is never used for serving advertisements or behavioral retargeting.",
+        "Zero AI/ML training: retop does not use Google user data or academic data to train, fine-tune, or develop artificial intelligence (AI) or machine learning (ML) models.",
+        "Limited transfers: retop shares data only with the services needed for features you enable. Backup data travels directly between your device and Google's official Drive API endpoints (https://www.googleapis.com/drive/v3/).",
+        "No analytics or crash SDK: retop has no analytics or crash reporting SDK. Firebase Cloud Messaging stores a token for notifications only.",
+      ],
+    },
+    {
       title: "Data retention, control, and deletion",
       paragraphs: [
-        "You have complete control over your data at all times:",
+        "Your data stays until you delete it. You can manage each copy as follows:",
       ],
       items: [
-        "Deleting cloud backups: You can permanently delete your Google Drive backup file at any time directly within the retop Android app by selecting 'Delete Cloud Backup' in Settings.",
-        "Revoking Google access: You can disconnect retop and revoke its access at any time through Google Account Permissions (https://myaccount.google.com/permissions). Selecting 'Remove Access' immediately revokes all authorization.",
-        "Deleting local data: You can delete all locally cached academic and laundry data at any time by clearing application storage in Android Settings or uninstalling the app.",
+        "Cloud backups: kept in your Google Drive AppData folder until you delete them with Delete Cloud Backup in Settings or in Google Drive.",
+        "Local academic and laundry data: kept on your device until you clear the app's storage or uninstall it.",
+        "FCM token: kept locally until you clear the app's data or uninstall it. You can stop notifications in Android Settings.",
+        "Calendar events created by sync: kept in your Google Calendar until you delete them there. Turning sync off stops future changes but does not remove existing events.",
+        "Circles data: friends you added and your bundle key are kept on your device until you remove the friend or clear the app's data.",
+        "Circular text cache: extracted events are kept on your device until you clear the app's data.",
+        "Google access: revoke retop at any time at https://myaccount.google.com/permissions by selecting Remove Access.",
+      ],
+    },
+    {
+      title: "Your rights and children's privacy",
+      paragraphs: [
+        "You can access, correct, export, or delete your data at any time using the controls in the app or on your device, and you can revoke Google access as described above.",
+        "retop is not directed at children under 13, and we do not knowingly collect personal data from them. If you believe a child has provided data, contact us and we will remove it.",
       ],
     },
     {
       title: "Security",
-      body: "All network communications between retop and university servers, as well as between retop and Google Drive APIs, are protected with Transport Layer Security (TLS/HTTPS). retop never includes your VTOP portal password or session credentials in any cloud backup.",
-    },
-    {
-      title: "Zero analytics and telemetry",
-      body: "There is no telemetry, analytics script, crash reporting tracker, or advertising SDK in retop. We do not know when you use the app, what pages you visit, or what grades you have.",
+      paragraphs: [
+        "All network communications between retop and university servers, as well as between retop and Google Drive APIs, are protected with Transport Layer Security (TLS/HTTPS). retop never includes your VTOP portal password or session credentials in any cloud backup.",
+        "Backups are encrypted on your device before upload, and stored values are encrypted with a hardware-backed Android Keystore key. Biometric unlock stays local to the device. Android's own backup and device transfer are set to exclude credentials, databases, and local files, so OS-level copies do not carry your academic data.",
+      ],
     },
     {
       title: "No affiliation with VIT",
@@ -298,7 +438,9 @@ export const privacyCopy = {
     },
     {
       title: "Contact and inquiries",
-      body: "If you have questions regarding this privacy policy, data practices, or need assistance, contact the developer at devs.kreativ@gmail.com or visit the project on GitHub at https://github.com/lavan8t/retop.",
+      paragraphs: [
+        "The data controller for retop is the independent developer who publishes and maintains the project. For questions about this policy, your data, or to raise a privacy grievance, including from users in India, write to devs.kreativ@gmail.com. You can also open an issue at https://github.com/lavan8t/retop.",
+      ],
     },
   ],
 };
@@ -306,34 +448,59 @@ export const privacyCopy = {
 
 export const termsCopy = {
   title: "Terms of use",
-  lastUpdated: "Revision from July 4, 2026.",
+  lastUpdated: "Revision from November 20, 2026.",
   sections: [
     {
       title: "Definitions",
       items: [
-        "retop: The browser extension and mobile application.",
-        "Website: The getretop.web.app domain hosting this documentation.",
+        "retop: the browser extension, Android app, and website.",
+        "Website: the getretop.web.app domain hosting this documentation.",
+        "Academic data: the timetable, marks, attendance, and campus records you fetch from VTOP.",
       ],
     },
     {
+      title: "Who may use retop / eligibility",
+      body: "retop is for students using their own university accounts for their own academic work. You must be at least 13 years old and follow your institute's rules.",
+    },
+    {
+      title: "No retop account",
+      body: "Using retop does not create a retop account. Google Sign-In is used only to connect optional cloud backup, and retop never handles your Google password.",
+    },
+    {
       title: "Software license",
-      body: "retop is software published under its repository license. You may inspect, fork, and build the code yourself.",
+      body: "retop is open source under its repository license. You may inspect, fork, and build the code yourself.",
+    },
+    {
+      title: "Acceptable use",
+      body: "Use retop only for lawful, personal academic purposes. Do not misuse it to scrape, disrupt, or gain unauthorized access to university systems or another person's data.",
+    },
+    {
+      title: "Your data and backups",
+      body: "Your academic data is stored on your device. Optional Google Drive backup is encrypted with a passphrase you choose and runs daily around 3:00 AM IST by default unless you turn it off in Settings. You control your backups and can delete them at any time. See the Privacy Policy for details.",
+    },
+    {
+      title: "Third-party services",
+      body: "retop relies on Google Drive and Google Sign-In for backups, Firebase Cloud Messaging for notifications, Google Calendar for optional one-way sync, Google Play Services for on-device text recognition, Google Play's In-App Update and Install Referrer libraries, and VTOP for academic data. These services are governed by their own terms.",
     },
     {
       title: "Disclaimer of warranty",
-      body: "The software is provided as-is, without warranty of any kind. You assume full responsibility for using the extension alongside your university account.",
+      body: "retop is provided as is, without warranty of any kind. You assume full responsibility for using it alongside your university account.",
     },
     {
       title: "Limitation of liability",
       body: "In no event, unless required by applicable law, will the maintainers be liable for any damages or disruptions arising from your use of the software.",
     },
     {
-      title: "Trademark disclaimer",
-      body: "retop is an independent community project, not affiliated with or endorsed by Vellore Institute of Technology. References to VTOP and VIT exist solely to describe compatibility.",
+      title: "Trademark and no affiliation with VIT",
+      body: "retop is an independent community project, not affiliated with, endorsed by, or sponsored by Vellore Institute of Technology. VTOP is a registered trademark of Vellore Institute of Technology. References to VIT and VTOP exist only to describe compatibility.",
     },
     {
-      title: "Terms updates",
-      body: "We may update these terms when releasing new capabilities. Continuing to use retop confirms your agreement with updated terms.",
+      title: "Changes to terms",
+      body: "We may update these terms when releasing new capabilities. The current version is published at https://getretop.web.app/terms/. Continuing to use retop confirms your agreement with updated terms.",
+    },
+    {
+      title: "Governing law and contact",
+      body: "These terms are governed by the laws of India. Questions can be sent to devs.kreativ@gmail.com or raised at https://github.com/lavan8t/retop.",
     },
   ],
 };
