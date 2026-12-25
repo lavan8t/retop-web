@@ -1,17 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import {
-  MobileDashboardMockup,
-  MobileDashboardMockupProps,
-} from "./mockups/MobileDashboardMockup";
-import {
-  DesktopDashboardMockup,
-  DesktopDashboardMockupProps,
-} from "./mockups/DesktopDashboardMockup";
-
-export { MobileDashboardMockup, DesktopDashboardMockup };
-export type { MobileDashboardMockupProps, DesktopDashboardMockupProps };
+import React from "react";
 
 export interface DashboardMockupProps {
   className?: string;
@@ -19,64 +8,70 @@ export interface DashboardMockupProps {
   mode?: "auto" | "mobile" | "desktop";
 }
 
-const MOBILE_UA_REGEX =
-  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|mobile/i;
+function PhoneShot({
+  src,
+  alt,
+  className = "",
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <div
+      className={`overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        className="w-full h-auto block select-none pointer-events-none"
+      />
+    </div>
+  );
+}
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   ADAPTIVE DASHBOARD MOCKUP
-   - Dispatches mobile vs desktop view based on user-agent detection or prop
-   - Hydration-safe SSR fallback rendering
-   ═══════════════════════════════════════════════════════════════════════════ */
+/**
+ * Displays real screenshots captured from the Retop Android app (zero PII).
+ * Mobile shows the Home screen; desktop showcases Calendar, Home, and Timeline.
+ */
 export const DashboardMockup: React.FC<DashboardMockupProps> = ({
   className = "",
-  showDeviceFrame = true,
-  mode = "auto",
 }) => {
-  const [detectedMode, setDetectedMode] = useState<"mobile" | "desktop" | null>(null);
-
-  useEffect(() => {
-    if (typeof navigator !== "undefined") {
-      const isMobile = MOBILE_UA_REGEX.test(navigator.userAgent);
-      setDetectedMode(isMobile ? "mobile" : "desktop");
-    }
-  }, []);
-
-  const activeMode = mode !== "auto" ? mode : detectedMode;
-
-  if (activeMode === "mobile") {
-    return (
-      <MobileDashboardMockup
-        className={className}
-        showDeviceFrame={showDeviceFrame}
-      />
-    );
-  }
-
-  if (activeMode === "desktop") {
-    return (
-      <DesktopDashboardMockup
-        className={className}
-        showDeviceFrame={showDeviceFrame}
-      />
-    );
-  }
-
-  // SSR and initial client mount: render responsive containers to prevent hydration mismatch
   return (
-    <>
-      <div className="block md:hidden w-full h-full pointer-events-none select-none">
-        <MobileDashboardMockup
-          className={className}
-          showDeviceFrame={showDeviceFrame}
+    <div className={`w-full flex items-center justify-center ${className}`}>
+      {/* Mobile: single real Home screenshot */}
+      <div className="block md:hidden w-full max-w-[290px]">
+        <PhoneShot
+          src="/screenshots/app-home.webp"
+          alt="retop Android app home screen showing upcoming exam and timeline"
+          priority
         />
       </div>
-      <div className="hidden md:block w-full h-full pointer-events-none select-none">
-        <DesktopDashboardMockup
-          className={className}
-          showDeviceFrame={showDeviceFrame}
+
+      {/* Desktop: real 3-screen showcase */}
+      <div className="hidden md:flex items-center justify-center gap-6 lg:gap-8 w-full max-w-5xl py-2">
+        <PhoneShot
+          src="/screenshots/app-calendar.webp"
+          alt="retop Android academic calendar view"
+          className="w-[240px] lg:w-[270px] opacity-90 translate-y-6"
+        />
+        <PhoneShot
+          src="/screenshots/app-home.webp"
+          alt="retop Android app home screen showing upcoming exam and timeline"
+          className="w-[270px] lg:w-[310px] z-10 ring-1 ring-white/10"
+          priority
+        />
+        <PhoneShot
+          src="/screenshots/app-timeline.webp"
+          alt="retop Android daily classes and assignments timeline"
+          className="w-[240px] lg:w-[270px] opacity-90 translate-y-6"
         />
       </div>
-    </>
+    </div>
   );
 };
 

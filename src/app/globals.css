@@ -162,11 +162,22 @@
   }
 }
 
+html {
+  background-color: var(--retop-gradient-end);
+  background-image: var(--retop-gradient);
+  background-attachment: fixed;
+  overscroll-behavior-y: none;
+}
+
 body {
   font-family: var(--font-google-sans-flex);
   font-variation-settings: "ROND" 100;
-  background-color: transparent; /* Transparent so the fixed gradient shows */
+  min-height: 100dvh;
+  background-color: var(--retop-gradient-end);
+  background-image: var(--retop-gradient);
+  background-attachment: fixed;
   color: var(--text-main);
+  overscroll-behavior-y: none;
 }
 
 *,

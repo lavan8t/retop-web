@@ -188,7 +188,7 @@ export default function FeedbackPage() {
       setMsg({
         ok: true,
         text: isPrivate
-          ? "Sent privately to the developer. It will not appear publicly."
+          ? "Feedback sent to the developer. It will not appear publicly."
           : "Feature request posted publicly.",
       });
     } catch {
@@ -276,7 +276,7 @@ export default function FeedbackPage() {
   return (
     <main className="relative w-full flex flex-col items-center">
       <div
-        className="fixed inset-0 w-full h-dvh -z-50 pointer-events-none"
+        className="fixed inset-0 w-full h-lvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}
       />
       <Navbar chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} animate={false} />
@@ -292,7 +292,7 @@ export default function FeedbackPage() {
               feedback.
             </h1>
             <p className="text-(--text-muted) text-sm">
-              Public feature voting below, or send private feedback only the developer sees.
+              Public feature voting below, or send feedback directly to the developer.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
@@ -311,7 +311,7 @@ export default function FeedbackPage() {
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-white/25 text-xs font-semibold uppercase tracking-wide text-(--text-main) cursor-pointer hover:border-white/50 transition-colors"
             >
               <Lock className="w-4 h-4" />
-              Private feedback
+              Feedback
             </button>
           </div>
         </div>
@@ -345,9 +345,9 @@ export default function FeedbackPage() {
                 {mode === "private" ? (
                   <>
                     <Lock className="w-4 h-4 shrink-0" style={{ color: "var(--accent)" }} />
-                    <span>Private feedback</span>
+                    <span>Feedback</span>
                     <span className="text-xs text-(--text-muted) font-normal">
-                      (only developer sees this)
+                      (sent directly to developer, not shown publicly)
                     </span>
                   </>
                 ) : (
@@ -446,7 +446,7 @@ export default function FeedbackPage() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-semibold uppercase tracking-wide cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
-                {submitting ? "Sending…" : mode === "private" ? "Send privately" : "Post publicly"}
+                {submitting ? "Sending…" : mode === "private" ? "Send feedback" : "Post publicly"}
               </button>
             </div>
           </form>

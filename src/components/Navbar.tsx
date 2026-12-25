@@ -39,16 +39,16 @@ export default function Navbar({
       {/* Logo */}
       <Link
         href="/"
-        className="group flex items-center text-2xl sm:text-3xl text-(--text-main) pointer-events-auto lowercase select-none cursor-pointer shrink-0"
+        className="group inline-flex items-baseline text-2xl sm:text-3xl text-(--text-main) pointer-events-auto lowercase select-none cursor-pointer shrink-0 leading-none"
         style={{
           fontVariationSettings:
-            '"wdth" 125, "wght" 800, "GRAD" 100, "ROND" 100, "slnt" -10',
+            '"wdth" 125, "wght" 900, "GRAD" 100, "ROND" 100, "slnt" -10',
         }}
       >
         <span>re</span>
-        <div className="relative flex items-center justify-center w-2.5 h-2.5 bg-(--text-main) rounded-full ml-0.5 mt-2.5 group-hover:w-5 group-hover:h-5 group-hover:ml-1 group-hover:mt-1.5 transition-all duration-150 ease-out">
-          <Favorite className="text-(--bg-surface) w-3 h-3 scale-0 group-hover:scale-100 transition-transform duration-150 ease-out absolute" />
-        </div>
+        <span className="relative inline-flex items-center justify-center w-[0.25em] h-[0.25em] bg-(--text-main) rounded-full ml-[0.04em] group-hover:w-[0.62em] group-hover:h-[0.62em] group-hover:ml-[0.08em] transition-all duration-150 ease-out">
+          <Favorite className="text-(--bg-surface) w-[0.42em] h-[0.42em] scale-0 group-hover:scale-100 transition-transform duration-150 ease-out absolute" />
+        </span>
       </Link>
 
       {/* Links + CTA */}
