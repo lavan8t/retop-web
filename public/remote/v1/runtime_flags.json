@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "revision": 202612251459,
+  "publishedAt": "2026-12-25T14:59:35+05:30",
+  "ttlSeconds": 900,
+  "keyId": "retop-config-2026-v1",
+  "payload": "{\"flags\":{\"vtop_background_sync\":{\"enabled\":true},\"vtop_manual_refresh\":{\"enabled\":true},\"fcm_delivery\":{\"enabled\":true},\"local_reminders\":{\"enabled\":true},\"live_class_updates\":{\"enabled\":true},\"chota_dhobi_sync\":{\"enabled\":true},\"friends_sync\":{\"enabled\":true},\"drive_backup\":{\"enabled\":true},\"calendar_ocr\":{\"enabled\":true},\"parser_patches\":{\"enabled\":true}},\"syncIntervalMultiplier\":1.0}",
+  "signature": "MEUCIQDsV26sZ6Q1x7Pkm5xwLHP0NVxl8v5Xm3gRCpTyGFmnCgIgIx+iemxISk03MqVfNKM78mmm2cozgcoPb0K46/GVZNE="
+}

@@ -17,12 +17,37 @@
             "value": "application/json"
           }
         ]
+      },
+      {
+        "source": "/remote/**/*.json",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=300"
+          }
+        ]
       }
     ],
     "rewrites": [
       {
         "source": "/.well-known/assetlinks.json",
         "destination": "/.well-known/assetlinks.json"
+      },
+      {
+        "source": "/remote/v1/parser_patches.json",
+        "destination": "/remote/v1/parser_patches.json"
+      },
+      {
+        "source": "/remote/v1/community_config.json",
+        "destination": "/remote/v1/community_config.json"
+      },
+      {
+        "source": "/remote/v1/runtime_flags.json",
+        "destination": "/remote/v1/runtime_flags.json"
       },
       {
         "source": "/u/*/home",
