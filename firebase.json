@@ -50,6 +50,14 @@
         "destination": "/remote/v1/runtime_flags.json"
       },
       {
+        "source": "/feedback",
+        "destination": "/feedback/index.html"
+      },
+      {
+        "source": "/feedback/",
+        "destination": "/feedback/index.html"
+      },
+      {
         "source": "/u/*/home",
         "destination": "/offline-shell.html"
       },
