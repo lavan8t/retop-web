@@ -127,7 +127,7 @@ export default function LegacySection() {
         >
           {/* Modern Retop UI — same DashboardMockup as hero */}
           <div className="absolute inset-0 w-full h-full">
-            <DashboardMockup showDeviceFrame={false} className="w-full h-full" />
+            <DashboardMockup showDeviceFrame={false} mode="desktop" className="w-full h-full" />
           </div>
         </motion.div>
 

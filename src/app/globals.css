@@ -114,9 +114,9 @@
     --shadow-color: var(--accent);
     --shadow-main: var(--shadow-color);
     
-    /* Make background gradient significantly darker in dark mode */
-    --retop-gradient-start: color-mix(in srgb, var(--accent-dim) 15%, var(--bg-surface));
-    --retop-gradient-end: color-mix(in srgb, var(--accent) 30%, var(--bg-surface));
+    /* Gentle, readable background gradient in dark mode */
+    --retop-gradient-start: color-mix(in srgb, var(--accent-dim) 7%, var(--bg-surface));
+    --retop-gradient-end: color-mix(in srgb, var(--accent) 3%, var(--bg-surface));
   }
 
   /* ── AMOLED ── */
@@ -147,9 +147,9 @@
     --shadow-color: var(--accent);
     --shadow-main: var(--shadow-color);
     
-    /* Make background gradient dark top, light bottom */
-    --retop-gradient-start: color-mix(in srgb, var(--accent) 30%, var(--bg-surface));
-    --retop-gradient-end: color-mix(in srgb, var(--accent-dim) 15%, var(--bg-surface));
+    /* Gentle light-mode gradient */
+    --retop-gradient-start: color-mix(in srgb, var(--accent) 8%, var(--bg-surface));
+    --retop-gradient-end: var(--bg-surface);
   }
 
   /* Smooth transitions for theme changes */
