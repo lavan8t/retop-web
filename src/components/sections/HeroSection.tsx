@@ -44,6 +44,13 @@ export default function HeroSection({
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.set(
+          [logoRef.current, subtextRef.current, subParaRef.current, ctaRef.current, ctaSubtextRef.current, mockupRef.current].filter(Boolean),
+          { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", clearProps: "transform,filter" },
+        );
+        return;
+      }
       // Set initial font state
       gsap.set(logoRef.current, {
         "--wdth": 151,

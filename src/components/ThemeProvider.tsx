@@ -55,7 +55,14 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
       if (raw) {
         const parsed = JSON.parse(raw);
         const s = parsed.state?.settings || parsed;
-        if (s?.accentColor && EXT_ACCENT_MAP[s.accentColor]) {
+        if (typeof s?.accentHex === "string" && /^#[0-9a-f]{6}$/i.test(s.accentHex)) {
+          hex = s.accentHex;
+          setAccentHex(hex);
+          if (typeof s.accentName === "string" && s.accentName) setAccentName(s.accentName);
+          if (typeof s.accentColor === "string" && s.accentColor && !s.accentName) {
+            setAccentName(s.accentColor.charAt(0).toUpperCase() + s.accentColor.slice(1));
+          }
+        } else if (typeof s?.accentColor === "string" && Object.hasOwn(EXT_ACCENT_MAP, s.accentColor)) {
           hex = EXT_ACCENT_MAP[s.accentColor];
           setAccentHex(hex);
           setAccentName(s.accentColor.charAt(0).toUpperCase() + s.accentColor.slice(1));
@@ -70,17 +77,40 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
     applyMaterialTheme(hex, mode);
   }, []);
 
+  const persistSettings = useCallback((patch: Record<string, string>) => {
+    try {
+      const raw = localStorage.getItem("retop-settings");
+      const parsed = raw ? JSON.parse(raw) : {};
+      const base = parsed && typeof parsed === "object" ? parsed : {};
+      const prevSettings =
+        base.state?.settings && typeof base.state.settings === "object"
+          ? base.state.settings
+          : base && typeof base === "object"
+            ? base
+            : {};
+      localStorage.setItem(
+        "retop-settings",
+        JSON.stringify({
+          ...base,
+          state: { ...base.state, settings: { ...prevSettings, ...patch } },
+        }),
+      );
+    } catch {}
+  }, []);
+
   const setThemeMode = useCallback((mode: ThemeMode, event?: React.MouseEvent) => {
     setThemeModeState(mode);
+    persistSettings({ themeMode: mode });
     applyMaterialTheme(undefined, mode);
-  }, []);
+  }, [persistSettings]);
 
   const setAccent = useCallback((name: string, hex: string, event?: React.MouseEvent) => {
     setIsRandom(false);
     setAccentName(name);
     setAccentHex(hex);
+    persistSettings({ accentColor: name.toLowerCase(), accentName: name, accentHex: hex });
     applyMaterialTheme(hex);
-  }, []);
+  }, [persistSettings]);
 
   const setRandomAccent = useCallback((event?: React.MouseEvent) => {
     const randomHues = ["#2563eb", "#9333ea", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4"];
@@ -88,8 +118,9 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
     setIsRandom(true);
     setAccentName("Random");
     setAccentHex(hex);
+    persistSettings({ accentColor: "random", accentName: "Random", accentHex: hex });
     applyMaterialTheme(hex);
-  }, []);
+  }, [persistSettings]);
 
   return (
     <ThemeContext.Provider

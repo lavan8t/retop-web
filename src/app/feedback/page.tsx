@@ -59,18 +59,26 @@ declare global {
         },
       ) => string;
       reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
     };
   }
 }
 
+let cachedVoterId = "";
 function getVoterId(): string {
   if (typeof window === "undefined") return "";
-  let id = localStorage.getItem(VOTER_KEY);
-  if (!id || id.length < 12) {
-    id = `v_${crypto.randomUUID()}`;
-    localStorage.setItem(VOTER_KEY, id);
+  if (cachedVoterId) return cachedVoterId;
+  try {
+    let id = localStorage.getItem(VOTER_KEY);
+    if (!id || id.length < 12) {
+      id = `v_${crypto.randomUUID()}`;
+      localStorage.setItem(VOTER_KEY, id);
+    }
+    cachedVoterId = id;
+  } catch {
+    cachedVoterId = `v_${crypto.randomUUID()}`;
   }
-  return id;
+  return cachedVoterId;
 }
 
 function TurnstileBox({ onToken }: { onToken: (t: string) => void }) {
@@ -100,6 +108,12 @@ function TurnstileBox({ onToken }: { onToken: (t: string) => void }) {
     }
     return () => {
       mounted = false;
+      if (wid.current) {
+        try {
+          window.turnstile?.remove(wid.current);
+        } catch {}
+        wid.current = undefined;
+      }
     };
   }, [onToken]);
 
@@ -120,12 +134,15 @@ export default function FeedbackPage() {
   const [token, setToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [turnstileKey, setTurnstileKey] = useState(0);
 
   const [openPostId, setOpenPostId] = useState<string | null>(null);
   const [comments, setComments] = useState<Record<string, Comment[]>>({});
-  const [cmtText, setCmtText] = useState("");
-  const [cmtAuthor, setCmtAuthor] = useState("");
+  const [cmtTextByPost, setCmtTextByPost] = useState<Record<string, string>>({});
+  const [cmtAuthorByPost, setCmtAuthorByPost] = useState<Record<string, string>>({});
   const [cmtMsg, setCmtMsg] = useState<string | null>(null);
+  const [cmtSubmittingId, setCmtSubmittingId] = useState<string | null>(null);
+  const cmtInFlightRef = useRef<string | null>(null);
 
   const loadPosts = useCallback(async () => {
     setLoading(true);
@@ -133,6 +150,7 @@ export default function FeedbackPage() {
       const res = await fetch(`${API_BASE}/api/public/feedback`, {
         headers: { "X-Voter-Id": getVoterId() },
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const json = (await res.json()) as { posts?: Post[] };
       setPosts(json.posts ?? []);
     } catch {
@@ -150,12 +168,13 @@ export default function FeedbackPage() {
   function openForm(next: Exclude<FormMode, null>) {
     setMsg(null);
     setToken("");
+    setTurnstileKey((k) => k + 1);
     setMode((cur) => (cur === next ? null : next));
   }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!mode) return;
+    if (!mode || submitting) return;
     setSubmitting(true);
     setMsg(null);
     try {
@@ -174,6 +193,8 @@ export default function FeedbackPage() {
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string; post?: Post };
       if (!res.ok) {
+        setToken("");
+        setTurnstileKey((k) => k + 1);
         setMsg({ ok: false, text: json.error || "Could not submit." });
         return;
       }
@@ -192,6 +213,8 @@ export default function FeedbackPage() {
           : "Feature request posted publicly.",
       });
     } catch {
+      setToken("");
+      setTurnstileKey((k) => k + 1);
       setMsg({ ok: false, text: "Network error submitting. Please try again." });
     } finally {
       setSubmitting(false);
@@ -229,22 +252,29 @@ export default function FeedbackPage() {
     if (!comments[postId]) {
       try {
         const res = await fetch(`${API_BASE}/api/public/feedback/${postId}/comments`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = (await res.json()) as { comments?: Comment[] };
         setComments((prev) => ({ ...prev, [postId]: json.comments ?? [] }));
       } catch {
-        setComments((prev) => ({ ...prev, [postId]: [] }));
+        setCmtMsg("Could not load comments right now.");
       }
     }
   }
 
   async function handleComment(postId: string, e: React.FormEvent) {
     e.preventDefault();
+    if (cmtInFlightRef.current) return;
+    cmtInFlightRef.current = postId;
+    setCmtSubmittingId(postId);
     setCmtMsg(null);
     try {
       const res = await fetch(`${API_BASE}/api/public/feedback/${postId}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ author: cmtAuthor, body: cmtText }),
+        body: JSON.stringify({
+          author: cmtAuthorByPost[postId] ?? "",
+          body: cmtTextByPost[postId] ?? "",
+        }),
       });
       const json = (await res.json().catch(() => ({}))) as {
         error?: string;
@@ -263,9 +293,12 @@ export default function FeedbackPage() {
           ),
         );
       }
-      setCmtText("");
+      setCmtTextByPost((prev) => ({ ...prev, [postId]: "" }));
     } catch {
       setCmtMsg("Network error posting comment.");
+    } finally {
+      cmtInFlightRef.current = null;
+      setCmtSubmittingId(null);
     }
   }
 
@@ -274,7 +307,7 @@ export default function FeedbackPage() {
   );
 
   return (
-    <main className="relative w-full flex flex-col items-center">
+    <main id="main-content" className="relative w-full flex flex-col items-center">
       <div
         className="fixed inset-0 w-full h-lvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}
@@ -429,7 +462,7 @@ export default function FeedbackPage() {
             />
 
             {/* Human verification ONLY for creating a new feature request or private feedback */}
-            <TurnstileBox onToken={setToken} />
+            <TurnstileBox key={`${mode}-${turnstileKey}`} onToken={setToken} />
 
             <div className="flex justify-end gap-2 pt-1">
               <button
@@ -577,8 +610,10 @@ export default function FeedbackPage() {
                           <input
                             type="text"
                             maxLength={32}
-                            value={cmtAuthor}
-                            onChange={(e) => setCmtAuthor(e.target.value)}
+                            value={cmtAuthorByPost[p.id] ?? ""}
+                            onChange={(e) =>
+                              setCmtAuthorByPost((prev) => ({ ...prev, [p.id]: e.target.value }))
+                            }
                             placeholder="Name (optional)"
                             className="px-3 py-2 rounded bg-transparent border border-white/20 text-xs outline-none focus:border-(--accent)"
                           />
@@ -587,8 +622,10 @@ export default function FeedbackPage() {
                             minLength={2}
                             maxLength={800}
                             rows={2}
-                            value={cmtText}
-                            onChange={(e) => setCmtText(e.target.value)}
+                            value={cmtTextByPost[p.id] ?? ""}
+                            onChange={(e) =>
+                              setCmtTextByPost((prev) => ({ ...prev, [p.id]: e.target.value }))
+                            }
                             placeholder="Add a comment…"
                             className="px-3 py-2 rounded bg-transparent border border-white/20 text-sm outline-none focus:border-(--accent)"
                           />
@@ -596,8 +633,9 @@ export default function FeedbackPage() {
                           <div className="flex justify-end">
                             <button
                               type="submit"
+                              disabled={cmtSubmittingId === p.id}
                               style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-xs font-semibold uppercase tracking-wide cursor-pointer hover:bg-white/5"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-xs font-semibold uppercase tracking-wide cursor-pointer hover:bg-white/5 disabled:opacity-50"
                             >
                               <Send className="w-3 h-3" />
                               Reply

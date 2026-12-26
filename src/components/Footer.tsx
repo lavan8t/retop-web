@@ -17,7 +17,7 @@ export default function Footer({
     <footer className="w-full max-w-[100rem] mx-auto text-(--text-main) py-16 md:py-24 px-4 sm:px-8 md:px-16 lg:px-24 flex flex-col md:flex-row justify-between gap-12 sm:gap-16 relative z-20">
       {/* Brand Column */}
       <div className="flex flex-col gap-6 max-w-xl">
-        <h1
+        <span
           className="font-hero-base text-4xl sm:text-5xl md:text-6xl text-(--text-main) select-none leading-none "
           style={{
             fontVariationSettings:
@@ -25,7 +25,7 @@ export default function Footer({
           }}
         >
           {footerCopy.brand}
-        </h1>
+        </span>
         <div className="flex flex-col gap-4">
           <p className="text-sm text-(--text-main) opacity-90 font-medium leading-relaxed">
             {footerCopy.tagline}
@@ -41,7 +41,7 @@ export default function Footer({
         
         {/* Legal */}
         <div className="flex flex-col gap-5">
-          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">{footerCopy.legalHeading}</span>
+          <span className="text-(--text-main) font-black uppercase text-sm mb-2">{footerCopy.legalHeading}</span>
           <Link href="/privacy" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
             {footerCopy.privacyLink}
           </Link>
@@ -52,7 +52,7 @@ export default function Footer({
 
         {/* Resources */}
         <div className="flex flex-col gap-5">
-          <span className="text-(--text-main) font-black uppercase r text-sm mb-2">{footerCopy.resourcesHeading}</span>
+          <span className="text-(--text-main) font-black uppercase text-sm mb-2">{footerCopy.resourcesHeading}</span>
           <a href={chromeStoreUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
             {footerCopy.chromeStoreLink}
           </a>

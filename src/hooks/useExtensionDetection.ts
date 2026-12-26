@@ -13,8 +13,12 @@ export function useExtensionDetection() {
     if (typeof window === "undefined") return;
 
     const check = () => {
+      let extPresent = false;
+      try {
+        extPresent = localStorage.getItem("__RETOP_EXT_PRESENT__") === "true";
+      } catch {}
       if (
-        localStorage.getItem("__RETOP_EXT_PRESENT__") === "true" ||
+        extPresent ||
         window.__RETOP_EXTENSION_INSTALLED__ === true ||
         document.documentElement.getAttribute("data-retop-extension") === "true" ||
         window.location.search.includes("installed=true")
@@ -28,6 +32,7 @@ export function useExtensionDetection() {
     if (check()) return;
 
     const handleMsg = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
       if (e.data?.type === "RETOP_EXT_PRESENT") {
         setIsInstalled(true);
       }

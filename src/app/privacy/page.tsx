@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     document.title = "Privacy Policy - retop";
   }, []);
   return (
-    <main className="relative w-full flex flex-col items-center">
+    <main id="main-content" className="relative w-full flex flex-col items-center">
       <div
         className="fixed inset-0 w-full h-dvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}

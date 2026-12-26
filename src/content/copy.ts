@@ -22,7 +22,7 @@ export const heroCopy = {
   title: "retop",
   headline: "VTOP without the fuss.",
   description:
-    "A browser extension that replaces the university portal with a clean, fast dashboard. No separate account, no cloud relay, and zero tracking. Built by VIT students.",
+    "A browser extension that replaces the university portal with a clean, fast dashboard. No separate account, no cloud relay for your academic data, and no ads. Built by VIT students.",
   ctaInstall: "Install retop",
   ctaInstallChrome: "Add to Chrome",
   ctaInstallFirefox: "Add to Firefox",
@@ -188,7 +188,7 @@ export const omniboxCopy = {
 export const socialCopy = {
   heading: "Built by a VIT student who got tired of VTOP.",
   description:
-    "I built retop because clicking through 2010s menus to check whether I had an 8 AM class was driving me nuts. Built with zero telemetry or tracking.",
+    "I built retop because clicking through 2010s menus to check whether I had an 8 AM class was driving me nuts. Built to keep your academic data on your device.",
   quote:
     "I forgot how painful VTOP was until I had to log in on a lab desktop.",
   quoteAuthor: "VIT Student",
@@ -203,7 +203,7 @@ export const mobileAppCopy = {
     "The full retop dashboard on your phone. Timetable, attendance, marks, and campus tools, in one place and ready when you need them.",
   cta: "Get it on Google Play",
   secondaryCta: "Open source on GitHub",
-  footnote: "Free on Android. No ads, no tracking.",
+  footnote: "Free on Android. No ads, and your data is never sold.",
   features: [
     {
       id: "offline",
@@ -272,14 +272,14 @@ export const footerCopy = {
 
 export const privacyCopy = {
   title: "Privacy policy",
-  lastUpdated: "Revision from November 20, 2026.",
+  lastUpdated: "Revision from December 26, 2026.",
   sections: [
     {
       title: "Overview and scope",
       paragraphs: [
         "retop encompasses the retop browser extension, the retop Android app, and this website. retop is an independent, open-source academic utility built for students of Vellore Institute of Technology (VIT).",
-        "retop operates no servers of its own. Academic data moves directly between your device and VTOP. When you open the portal inside the app, a small proxy runs on your device only, on the 127.0.0.1 loopback address, and shuts down when you are done. It is never hosted on a retop server.",
-        "Some features store data with Google, and only when you enable them: backups in your Google Drive AppData folder, and timetable events in your Google Calendar. Firebase Cloud Messaging holds a token to deliver announcements. Everything else stays on your device.",
+        "Academic data moves directly between your device and VTOP. When you open the portal inside the app, a small proxy runs on your device only, on the 127.0.0.1 loopback address, and shuts down when you are done. It is never hosted on a retop server.",
+        "Some features store data with Google, and only when you enable them: backups in your Google Drive AppData folder, and timetable events in your Google Calendar. Firebase Cloud Messaging holds a token to deliver announcements. Release builds may also send aggregate usage data to Google Analytics (GA4) as described below. Optional services such as the feedback portal and crash reports are hosted on Cloudflare Workers and Durable Objects, and operator alerts for them are sent via Discord. Everything else stays on your device.",
       ],
     },
     {
@@ -295,6 +295,9 @@ export const privacyCopy = {
         "Calendar events: class slots and exams read from local storage and pushed to your primary Google Calendar when sync is on. Processor: Google. Used to keep your schedule in one place.",
         "Shared timetable bundles: the details you choose to put in a QR code or link. Given directly to the person you share it with, never uploaded to a server.",
         "Circular text: academic circular PDFs are read on your device with ML Kit. Local only. Used to add holiday and day-order events to your calendar view.",
+        "Aggregate usage analytics: release builds may send aggregate app-usage events to Google Analytics (GA4), including campus, batch, and branch dimensions and device model and OS information. Processor: Google. No personal information (PII) is sent: no names, registration numbers, academic records, or free-text content.",
+        "Crash reports: if you choose to submit one, a scrubbed crash report with no personal information is sent to retop's Cloudflare-hosted service (Cloudflare Workers and Durable Objects). Only the latest 50 crash reports are kept. Operator alerts for new crash reports are sent via Discord.",
+        "Feedback portal: titles, descriptions, an optional display name, comments, and votes you submit on this website are stored by the Cloudflare-hosted feedback service. Public posts are visible to everyone; private feedback and bug reports go only to the developer. The portal keeps at most the latest 200 public posts and 200 private posts.",
       ],
     },
     {
@@ -352,6 +355,26 @@ export const privacyCopy = {
       ],
     },
     {
+      title: "Analytics (GA4)",
+      paragraphs: [
+        "Release builds may use Google Analytics (GA4) to send aggregate usage events, such as which features are opened and whether sync succeeds. Events include campus, batch, and branch dimensions and device model and OS information, so usage can be broken down in aggregate.",
+        "GA4 receives no personal information from retop: no names, email addresses, registration numbers, passwords, academic records, or text you type into the app. Google is the processor for this data.",
+      ],
+    },
+    {
+      title: "Crash reports",
+      paragraphs: [
+        "retop asks before sending a crash report, and nothing is sent unless you confirm. Reports are scrubbed of personal information on your device before submission, and are stored on Cloudflare Workers and Durable Objects. Only the latest 50 crash reports are kept; older ones are discarded.",
+      ],
+    },
+    {
+      title: "Feedback portal",
+      paragraphs: [
+        "The feedback portal API behind this website is hosted on Cloudflare Workers and Durable Objects, with Cloudflare Turnstile used for bot protection on new submissions. Public feature requests, comments, and votes are visible to anyone who visits the page. Private feedback and bug reports are sent only to the developer and are not shown publicly.",
+        "The portal keeps at most the latest 200 public posts and 200 private posts. New feedback, crash reports, and account lockouts may trigger an alert to the operator via Discord.",
+      ],
+    },
+    {
       title: "Circles / sharing with friends",
       paragraphs: [
         "Timetable Circles lets you see when friends are free by sharing a timetable bundle through a QR code or link. The bundle can include your registration number, display name, semester, hostel block, class slots with course names and venues, exams, and dated commitments you chose to share.",
@@ -385,8 +408,8 @@ export const privacyCopy = {
     {
       title: "Third-party services",
       paragraphs: [
-        "retop uses a small set of third-party services to deliver features: Google Drive for backups, Google Sign-In for connecting backups, Google Calendar for optional one-way sync, Firebase Cloud Messaging for announcements, Google Play Services for on-device text recognition, Google Play's In-App Update and Install Referrer libraries, and VTOP for your academic data.",
-        "No analytics or crash reporting SDK is included. Your academic records are not sold, and the services above receive data only for the features you enable.",
+        "retop uses a small set of third-party services to deliver features: Google Drive for backups, Google Sign-In for connecting backups, Google Calendar for optional one-way sync, Firebase Cloud Messaging for announcements, Google Analytics (GA4) for aggregate usage events in release builds, Firebase Hosting for this website, Cloudflare Workers, Durable Objects, and Turnstile for the feedback portal API, bot protection, and crash reports, Discord for operator alerts, Google Play Services for on-device text recognition, Google Play's In-App Update and Install Referrer libraries, and VTOP for your academic data.",
+        "Analytics and crash reporting are limited as described above: GA4 receives no personal information, and crash reports are sent only with your consent and after scrubbing. Your academic records are not sold, and the services above receive data only for the features you enable.",
       ],
     },
     {
@@ -400,7 +423,7 @@ export const privacyCopy = {
         "Zero advertising: retop contains no advertisements or tracking pixels. Google user data is never used for serving advertisements or behavioral retargeting.",
         "Zero AI/ML training: retop does not use Google user data or academic data to train, fine-tune, or develop artificial intelligence (AI) or machine learning (ML) models.",
         "Limited transfers: retop shares data only with the services needed for features you enable. Backup data travels directly between your device and Google's official Drive API endpoints (https://www.googleapis.com/drive/v3/).",
-        "No analytics or crash SDK: retop has no analytics or crash reporting SDK. Firebase Cloud Messaging stores a token for notifications only.",
+        "Limited analytics and crash reporting: release builds may send aggregate, no-PII usage events to GA4, and crash reports are sent only with your consent, after scrubbing, with only the latest 50 kept. Firebase Cloud Messaging stores a token for notifications only.",
       ],
     },
     {
@@ -416,6 +439,9 @@ export const privacyCopy = {
         "Circles data: friends you added and your bundle key are kept on your device until you remove the friend or clear the app's data.",
         "Circular text cache: extracted events are kept on your device until you clear the app's data.",
         "Google access: revoke retop at any time at https://myaccount.google.com/permissions by selecting Remove Access.",
+        "Analytics: aggregate GA4 events are retained by Google under Google's retention settings and contain no personal information.",
+        "Crash reports: only the latest 50 scrubbed, consent-based reports are kept on Cloudflare.",
+        "Feedback portal: at most the latest 200 public posts and 200 private posts are kept on Cloudflare. Contact the developer to request removal of a post you submitted.",
       ],
     },
     {

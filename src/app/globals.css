@@ -191,7 +191,6 @@ button,
 input,
 textarea {
   font-family: var(--font-google-sans-flex);
-  letter-spacing: normal !important;
 }
 
 @layer utilities {
