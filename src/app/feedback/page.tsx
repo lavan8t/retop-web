@@ -20,7 +20,6 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
 const VOTER_KEY = "retop_fb_voter_id";
 
 type FormMode = null | "public" | "private";
-type PrivateKind = "feedback" | "bug";
 type Status = "open" | "planned" | "shipped" | "closed";
 
 interface Post {
@@ -127,7 +126,6 @@ export default function FeedbackPage() {
   const [sort, setSort] = useState<"top" | "new">("top");
   const [mode, setMode] = useState<FormMode>(null);
 
-  const [privateKind, setPrivateKind] = useState<PrivateKind>("feedback");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [author, setAuthor] = useState("");
@@ -184,7 +182,7 @@ export default function FeedbackPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           visibility: isPrivate ? "private" : "public",
-          kind: isPrivate ? privateKind : "feature",
+          kind: isPrivate ? "feedback" : "feature",
           title,
           body,
           author,
@@ -403,31 +401,6 @@ export default function FeedbackPage() {
               </button>
             </div>
 
-            {mode === "private" && (
-              <div className="flex gap-2">
-                {(["feedback", "bug"] as PrivateKind[]).map((k) => {
-                  const active = privateKind === k;
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => setPrivateKind(k)}
-                      style={
-                        active
-                          ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                          : undefined
-                      }
-                      className={`px-3 py-1 rounded border text-xs font-medium uppercase tracking-wide cursor-pointer ${
-                        active ? "bg-white/5" : "border-white/15 text-(--text-muted) hover:border-white/35"
-                      }`}
-                    >
-                      {k === "bug" ? "Bug report" : "Feedback"}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-
             <input
               type="text"
               required
@@ -447,7 +420,7 @@ export default function FeedbackPage() {
               onChange={(e) => setBody(e.target.value)}
               placeholder={
                 mode === "private"
-                  ? "Describe the issue or feedback. Never include passwords or reg numbers."
+                  ? "Describe your feedback. Never include passwords or reg numbers."
                   : "Describe the feature and why it helps. Never include personal info."
               }
               className="w-full px-3.5 py-2.5 rounded bg-transparent border border-white/25 text-sm outline-none focus:border-(--accent) resize-y"
