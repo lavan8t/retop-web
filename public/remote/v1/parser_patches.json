@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "revision": 2026122401,
+  "publishedAt": "2026-12-24T13:16:20+05:30",
+  "ttlSeconds": 21600,
+  "keyId": "retop-config-2026-v1",
+  "payload": "{\"schemaVersion\":1,\"revision\":2026122401,\"parsers\":{},\"endpoints\":{},\"slotTimings\":{}}",
+  "signature": "MEUCIBbAd6o6NoZ+M5gC+hA7uY6AzjjnIQeolQ26lpZ8NOAPAiEA86ThxYh9V9ApWWJNLLxmRRK/U+qIu6wiaZueDIjl2fI="
+}
