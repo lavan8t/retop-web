@@ -26,6 +26,8 @@ export const heroCopy = {
   ctaInstall: "Install retop",
   ctaInstallChrome: "Add to Chrome",
   ctaInstallFirefox: "Add to Firefox",
+  ctaAndroid: "Download for Android",
+  ctaExtension: "Get extension",
   ctaOpen: "Go to retop",
   ctaUnsupported: "Browser unsupported",
 };

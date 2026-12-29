@@ -4,6 +4,8 @@ export const CHROME_STORE_URL =
 export const FIREFOX_ADDON_URL =
   "https://addons.mozilla.org/en-US/firefox/addon/retop/";
 
+export const GITHUB_URL = "https://github.com/lavan8t/retop";
+
 export const PLAY_STORE_PACKAGE = "com.kd.retop";
 
 export const PLAY_STORE_URL =

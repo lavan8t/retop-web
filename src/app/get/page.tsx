@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
+import { PlayStoreIcon } from "@/components/icons/BrowserIcons";
 import { APP_INTENT_URL, PLAY_STORE_URL } from "@/lib/constants";
 
 export default function GetAppPage() {
@@ -47,24 +48,22 @@ export default function GetAppPage() {
           code with your phone, or open the listing below.
         </p>
 
-        <div className="rounded-2xl bg-white p-3 mb-6">
+        <div className="mb-6">
           <Image
-            src="/assets/get-app-qr.svg"
+            src="/assets/get-app-qr.png"
             alt="QR code to get the retop Android app"
-            width={148}
-            height={148}
-            className="block w-[148px] h-[148px]"
+            width={180}
+            height={180}
+            className="qr-themed block w-[180px] h-[180px] [image-rendering:pixelated]"
             priority
           />
         </div>
 
         <a
           href={PLAY_STORE_URL}
-          className="w-full py-3.5 px-6 rounded-2xl bg-(--accent-main,var(--color-primary,#4C8DFF)) hover:opacity-95 text-white font-bold text-base flex items-center justify-center gap-3 transition-all shadow-lg shadow-primary/25 active:scale-[0.98]"
+          className="w-full py-3.5 px-6 rounded-2xl bg-(--accent) hover:opacity-95 text-(--on-accent) font-bold text-base flex items-center justify-center gap-3 transition-all shadow-lg active:scale-[0.98]"
         >
-          <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3.609 1.814L13.792 12 3.61 22.186c-.198-.198-.31-.476-.31-.786V2.6c0-.31.112-.588.31-.786zm11.306 11.307l2.253 2.253-11.897 6.84 9.644-9.093zm0-2.242L5.271 1.786l11.897 6.84-2.253 2.253zm1.121 1.121l3.527 2.029c.725.417.725 1.096 0 1.513l-3.527 2.029-2.002-2.002 2.002-2.002z" />
-          </svg>
+          <PlayStoreIcon className="w-5 h-5 shrink-0" />
           Get it on Google Play
         </a>
 

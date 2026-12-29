@@ -4,14 +4,12 @@ import Link from "next/link";
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import {
-  Extension,
-  Favorite,
-} from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { Favorite } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { ChromeIcon, FirefoxIcon, GitHubIcon } from "@/components/icons/BrowserIcons";
 import { useBrowserDetection } from "@/hooks/useBrowserDetection";
 import { useExtensionDetection } from "@/hooks/useExtensionDetection";
-import { navbarCopy } from "@/content/copy";
-import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
+import { footerCopy, navbarCopy } from "@/content/copy";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL, GITHUB_URL } from "@/lib/constants";
 
 gsap.registerPlugin(useGSAP);
 
@@ -26,7 +24,7 @@ export default function Navbar({
   firefoxAddonUrl = FIREFOX_ADDON_URL,
 }: NavbarProps) {
   const navRef = useRef<HTMLElement>(null);
-  const { isSupported, isFirefox, storeUrl } = useBrowserDetection();
+  const { isFirefox, storeUrl } = useBrowserDetection();
   const isExtInstalled = useExtensionDetection();
 
   const installHref = isFirefox ? firefoxAddonUrl : (storeUrl || chromeStoreUrl);
@@ -51,27 +49,56 @@ export default function Navbar({
         </span>
       </Link>
 
-      {/* Links + CTA */}
-      <div className="flex items-center gap-3 sm:gap-4 md:gap-6 pointer-events-auto shrink-0">
+      {/* Links + optional Go to retop */}
+      <div className="flex items-center gap-3 sm:gap-4 md:gap-5 pointer-events-auto shrink-0">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={navbarCopy.githubAria}
+          className="flex items-center gap-1.5 text-(--text-muted) hover:text-(--text-main) font-bold text-xs sm:text-sm transition-colors duration-150 whitespace-nowrap"
+        >
+          <GitHubIcon className="w-4 h-4 shrink-0" />
+          <span className="hidden sm:inline">{footerCopy.githubLink}</span>
+        </a>
 
-        {isExtInstalled ? (
+        <a
+          href={installHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          id={isExtInstalled ? undefined : "nav-cta"}
+          className={
+            isExtInstalled
+              ? "flex items-center gap-1.5 text-(--text-muted) hover:text-(--text-main) font-bold text-xs sm:text-sm transition-colors duration-150 whitespace-nowrap"
+              : "flex items-center gap-1.5 sm:gap-2 bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:opacity-90 transition-all duration-150 ease-out whitespace-nowrap"
+          }
+        >
+          {isFirefox ? (
+            <FirefoxIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          ) : (
+            <ChromeIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+          )}
+          <span className="mt-0.5 whitespace-nowrap">
+            {isFirefox ? (
+              <>
+                Firefox<span className="hidden sm:inline"> Add-ons</span>
+              </>
+            ) : (
+              <>
+                Chrome<span className="hidden sm:inline"> Web Store</span>
+              </>
+            )}
+          </span>
+        </a>
+
+        {isExtInstalled && (
           <a
             href="/u/0/home"
-            className="flex items-center bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full hover:opacity-90 transition-all duration-150 ease-out text-xs sm:text-sm"
-          >
-            <span style={{ fontVariationSettings: '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100' }}>{navbarCopy.openApp}</span>
-          </a>
-        ) : (
-          <a
-            href={isSupported ? installHref : chromeStoreUrl}
-            target="_blank"
-            rel="noreferrer"
             id="nav-cta"
-            className="flex items-center gap-1.5 sm:gap-2 bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:opacity-90 transition-all duration-150 ease-out group"
+            className="flex items-center bg-(--accent) text-(--on-accent) px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full hover:opacity-90 transition-all duration-150 ease-out text-xs sm:text-sm whitespace-nowrap"
           >
-            <Extension className="text-current w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span className="mt-0.5 whitespace-nowrap">
-              {navbarCopy.installExtension}
+            <span style={{ fontVariationSettings: '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100' }}>
+              {navbarCopy.openApp}
             </span>
           </a>
         )}

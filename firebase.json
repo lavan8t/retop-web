@@ -61,6 +61,18 @@
         ]
       }
     ],
+    "redirects": [
+      {
+        "source": "/d",
+        "destination": "https://play.google.com/store/apps/details?id=com.kd.retop",
+        "type": 302
+      },
+      {
+        "source": "/d/",
+        "destination": "https://play.google.com/store/apps/details?id=com.kd.retop",
+        "type": 302
+      }
+    ],
     "rewrites": [
       {
         "source": "/.well-known/assetlinks.json",

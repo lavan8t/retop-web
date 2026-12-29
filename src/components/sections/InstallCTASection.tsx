@@ -43,9 +43,16 @@ export default function InstallCTASection({
             <a
               href="/u/0/home"
               id="bottom-cta"
-              className="inline-flex items-center justify-center bg-(--accent) text-(--on-accent) px-7 py-3 rounded-full hover:opacity-90 transition text-sm font-bold"
+              className="inline-flex items-center justify-center bg-(--accent) text-(--on-accent) px-7 py-3 rounded-full hover:opacity-90 transition text-sm"
             >
-              {installCtaCopy.ctaOpen}
+              <span
+                style={{
+                  fontVariationSettings:
+                    '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100',
+                }}
+              >
+                {installCtaCopy.ctaOpen}
+              </span>
             </a>
           ) : (
             <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">

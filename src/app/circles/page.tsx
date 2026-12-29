@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { PlayStoreIcon } from "@/components/icons/BrowserIcons";
 import { PLAY_STORE_PACKAGE, PLAY_STORE_URL } from "@/lib/constants";
 
 function CirclesInviteContent() {
@@ -112,11 +113,9 @@ function CirclesInviteContent() {
           {/* Primary CTA: Google Play Store with deferred referrer */}
           <a
             href={playStoreWithReferrer}
-            className="w-full py-3.5 px-6 rounded-2xl bg-(--accent-main,var(--color-primary,#4C8DFF)) hover:opacity-95 text-white font-bold text-base flex items-center justify-center gap-3 transition-all shadow-lg shadow-primary/25 active:scale-[0.98]"
+            className="w-full py-3.5 px-6 rounded-2xl bg-(--accent) hover:opacity-95 text-(--on-accent) font-bold text-base flex items-center justify-center gap-3 transition-all shadow-lg active:scale-[0.98]"
           >
-            <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-              <path d="M3.609 1.814L13.792 12 3.61 22.186c-.198-.198-.31-.476-.31-.786V2.6c0-.31.112-.588.31-.786zm11.306 11.307l2.253 2.253-11.897 6.84 9.644-9.093zm0-2.242L5.271 1.786l11.897 6.84-2.253 2.253zm1.121 1.121l3.527 2.029c.725.417.725 1.096 0 1.513l-3.527 2.029-2.002-2.002 2.002-2.002z" />
-            </svg>
+            <PlayStoreIcon className="w-5 h-5 shrink-0" />
             Get Retop on Google Play
           </a>
 

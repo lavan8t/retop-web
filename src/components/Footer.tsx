@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import { footerCopy } from "@/content/copy";
-import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
 
 interface FooterProps {
   chromeStoreUrl?: string;
   firefoxAddonUrl?: string;
 }
 
-export default function Footer({
-  chromeStoreUrl = CHROME_STORE_URL,
-  firefoxAddonUrl = FIREFOX_ADDON_URL,
-}: FooterProps) {
+export default function Footer(_props: FooterProps = {}) {
   return (
     <footer className="w-full max-w-[100rem] mx-auto text-(--text-main) py-16 md:py-24 px-4 sm:px-8 md:px-16 lg:px-24 flex flex-col md:flex-row justify-between gap-12 sm:gap-16 relative z-20">
       {/* Brand Column */}
@@ -48,20 +44,6 @@ export default function Footer({
           <Link href="/terms" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
             {footerCopy.termsLink}
           </Link>
-        </div>
-
-        {/* Resources */}
-        <div className="flex flex-col gap-5">
-          <span className="text-(--text-main) font-black uppercase text-sm mb-2">{footerCopy.resourcesHeading}</span>
-          <a href={chromeStoreUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            {footerCopy.chromeStoreLink}
-          </a>
-          <a href={firefoxAddonUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            {footerCopy.firefoxAddonLink}
-          </a>
-          <a href="https://github.com/lavan8t/retop" target="_blank" rel="noopener noreferrer" className="text-sm text-(--text-muted) hover:text-(--accent) font-medium transition-colors duration-150">
-            {footerCopy.githubLink}
-          </a>
         </div>
 
       </div>

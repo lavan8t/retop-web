@@ -202,6 +202,13 @@ textarea {
     font-family: "Helvetica", Arial, sans-serif !important;
   }
 
+  .qr-themed {
+    filter: invert(1);
+  }
+  [data-theme="light"] .qr-themed {
+    filter: none;
+  }
+
   /* Eased Scrim Gradient for Navbar */
   .nav-gradient {
     background: linear-gradient(

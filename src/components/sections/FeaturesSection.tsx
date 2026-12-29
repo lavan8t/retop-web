@@ -7,9 +7,9 @@ const EXT_SHOTS = [
 ];
 
 const APP_SHOTS = [
-  { src: "/screenshots/app-home.webp", label: "Home & exam countdown" },
+  { src: "/screenshots/app-home.webp", label: "Home & live schedule" },
   { src: "/screenshots/app-calendar.webp", label: "Academic calendar" },
-  { src: "/screenshots/app-timeline.webp", label: "Classes & assignments" },
+  { src: "/screenshots/app-timeline.webp", label: "Assignments & deadlines" },
 ];
 
 export default function FeaturesSection() {

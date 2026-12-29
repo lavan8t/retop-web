@@ -4,11 +4,10 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { DashboardMockup } from "@/components/DashboardMockup";
-import { ChromeIcon, FirefoxIcon } from "@/components/icons/BrowserIcons";
+import { ChromeIcon, FirefoxIcon, PlayStoreIcon } from "@/components/icons/BrowserIcons";
 import { useBrowserDetection } from "@/hooks/useBrowserDetection";
-import { useExtensionDetection } from "@/hooks/useExtensionDetection";
 import { heroCopy } from "@/content/copy";
-import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
+import { CHROME_STORE_URL, FIREFOX_ADDON_URL, PLAY_STORE_URL } from "@/lib/constants";
 
 gsap.registerPlugin(useGSAP);
 
@@ -29,18 +28,9 @@ export default function HeroSection({
   const ctaSubtextRef = useRef<HTMLDivElement>(null);
   const mockupRef = useRef<HTMLDivElement>(null);
 
-  const { browserName, isSupported, isFirefox } = useBrowserDetection();
-  const isExtInstalled = useExtensionDetection();
+  const { isFirefox, storeUrl } = useBrowserDetection();
 
-  const primaryUrl = isFirefox ? firefoxAddonUrl : chromeStoreUrl;
-  const primaryLabel = isFirefox
-    ? heroCopy.ctaInstallFirefox
-    : browserName && ["Edge", "Brave", "Opera", "Vivaldi"].includes(browserName)
-    ? `Add to ${browserName}`
-    : heroCopy.ctaInstallChrome;
-
-  const secondaryUrl = isFirefox ? chromeStoreUrl : firefoxAddonUrl;
-  const secondaryLabel = isFirefox ? heroCopy.ctaInstallChrome : heroCopy.ctaInstallFirefox;
+  const extensionUrl = isFirefox ? firefoxAddonUrl : (storeUrl || chromeStoreUrl);
 
   useGSAP(
     () => {
@@ -152,45 +142,29 @@ export default function HeroSection({
             ref={ctaRef}
             className="opacity-0 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mt-2 w-full max-w-xl"
           >
-            {isExtInstalled ? (
-              <a
-                href="/u/0/home"
-                id="hero-cta"
-                className="flex items-center justify-center bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 rounded-full hover:opacity-90 transition-all duration-150 ease-out max-w-full text-center"
-              >
-                <span className="text-base md:text-lg" style={{ fontVariationSettings: '"wdth" 125, "wght" 900, "slnt" -10, "ROND" 100' }}>{heroCopy.ctaOpen}</span>
-              </a>
-            ) : (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full">
-                <a
-                  href={primaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  id="hero-cta"
-                  className="flex items-center justify-center gap-2.5 bg-(--accent) text-(--on-accent) px-6 sm:px-8 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center shadow-md cursor-pointer"
-                >
-                  {isFirefox ? (
-                    <FirefoxIcon className="w-5 h-5 shrink-0" />
-                  ) : (
-                    <ChromeIcon className="w-5 h-5 shrink-0" />
-                  )}
-                  <span className="mt-0.5">{primaryLabel}</span>
-                </a>
-                <a
-                  href={secondaryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2.5 bg-(--bg-card) text-(--text-main) border border-(--border-subtle) hover:border-(--accent) px-6 sm:px-8 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center cursor-pointer"
-                >
-                  {isFirefox ? (
-                    <ChromeIcon className="w-5 h-5 shrink-0" />
-                  ) : (
-                    <FirefoxIcon className="w-5 h-5 shrink-0" />
-                  )}
-                  <span className="mt-0.5">{secondaryLabel}</span>
-                </a>
-              </div>
-            )}
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="hero-cta"
+              className="flex items-center justify-center gap-2.5 bg-(--accent) text-(--on-accent) px-6 sm:px-7 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center shadow-md whitespace-nowrap cursor-pointer"
+            >
+              <PlayStoreIcon className="w-5 h-5 shrink-0" />
+              <span className="mt-0.5">{heroCopy.ctaAndroid}</span>
+            </a>
+            <a
+              href={extensionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 bg-(--bg-card) text-(--text-main) border border-(--border-subtle) hover:border-(--accent) px-6 sm:px-7 py-3.5 rounded-full font-bold text-base md:text-lg hover:opacity-90 transition-all duration-150 ease-out w-full sm:w-auto text-center whitespace-nowrap cursor-pointer"
+            >
+              {isFirefox ? (
+                <FirefoxIcon className="w-5 h-5 shrink-0" />
+              ) : (
+                <ChromeIcon className="w-5 h-5 shrink-0" />
+              )}
+              <span className="mt-0.5">{heroCopy.ctaExtension}</span>
+            </a>
           </div>
         </div>
       </div>
