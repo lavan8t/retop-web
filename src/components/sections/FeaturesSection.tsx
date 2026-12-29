@@ -22,9 +22,6 @@ export default function FeaturesSection() {
         <h2 className="font-title-base text-3xl sm:text-4xl md:text-5xl text-(--text-main) leading-tight">
           One interface across browser and phone.
         </h2>
-        <p className="text-(--text-muted) text-sm sm:text-base leading-relaxed">
-          Real captures from the latest retop browser extension and Android app.
-        </p>
       </div>
 
       {/* Browser extension */}

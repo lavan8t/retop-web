@@ -1,7 +1,31 @@
 "use client";
 
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
-import { applyMaterialTheme, getCurrentSourceHex, getCurrentMode, type ThemeMode } from "@/lib/material-theme";
+import { configureHTML } from "material";
+import "material/styles/base";
+import "material/elements/css/button";
+import "material/elements/css/button-group";
+import "material/elements/css/icon-button";
+import "material/elements/css/radios";
+import "material/elements/css/text-field";
+import { applyMaterialTheme, type ThemeMode } from "@/lib/material-theme";
+
+// Strict HTML sanitizer for material icon/HTML slots (static SVGs / plain text only).
+configureHTML({
+  sanitize(markup: string) {
+    const trimmed = markup.trim();
+    if (!trimmed.startsWith("<svg")) {
+      return trimmed
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+    return trimmed
+      .replace(/<script[\s\S]*?<\/script>/gi, "")
+      .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/javascript:/gi, "");
+  },
+});
 
 interface ThemeContextType {
   themeMode: ThemeMode;
@@ -42,11 +66,8 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
     monochrome: "#71717a",
   };
 
-  // Initialize material web components + theme (ext settings if available, else orange default)
+  // Initialize theme (ext settings if available, else orange default)
   useEffect(() => {
-    import("@material/web/switch/switch.js");
-    import("@material/web/radio/radio.js");
-
     let hex = "#d95a00";
     let mode: ThemeMode = "dark";
 

@@ -42,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" data-theme="dark" data-theme-mode="dark" className="dark-theme">
       <head>
         <link
           rel="icon"
@@ -53,11 +53,6 @@ export default function RootLayout({
           rel="icon"
           href="/favicon-dark.ico"
           media="(prefers-color-scheme: dark)"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if(typeof window!=="undefined"){window.litIssuedWarnings=new Set(["dev-mode"]);}`,
-          }}
         />
         <script
           type="application/ld+json"

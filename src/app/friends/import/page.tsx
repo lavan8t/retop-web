@@ -1,7 +1,13 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Button } from "material/react";
+import {
+  Check,
+  Groups,
+} from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { PlayStoreIcon } from "@/components/icons/BrowserIcons";
 import { PLAY_STORE_PACKAGE, PLAY_STORE_URL } from "@/lib/constants";
 
 function FriendsImportContent() {
@@ -9,12 +15,14 @@ function FriendsImportContent() {
   const d = searchParams.get("d") || "";
   const [copied, setCopied] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const encoded = encodeURIComponent(d);
+  const pathWithQuery = d ? `friends/import?d=${encoded}` : "friends";
   const referrerParam = encodeURIComponent(d ? `friends/import?d=${d}` : "friends");
   const playStoreWithReferrer = `${PLAY_STORE_URL}&referrer=${referrerParam}`;
-  const appIntentUrl = `intent://getretop.web.app/friends/import?d=${encoded}#Intent;scheme=https;package=${PLAY_STORE_PACKAGE};end`;
-  const appSchemeUrl = `retop://friends/import?d=${encoded}`;
+  const appIntentUrl = `intent://getretop.web.app/${pathWithQuery}#Intent;scheme=https;package=${PLAY_STORE_PACKAGE};end`;
+  const appSchemeUrl = `retop://${pathWithQuery}`;
 
   useEffect(() => {
     document.title = "Friend Invite - retop";
@@ -34,79 +42,106 @@ function FriendsImportContent() {
         window.location.href = playStoreWithReferrer;
       }, 1400);
 
-      return () => clearTimeout(fallbackTimer);
+      return () => {
+        clearTimeout(fallbackTimer);
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      };
     }
+
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
   }, [appIntentUrl, playStoreWithReferrer]);
 
   const copyToClipboard = () => {
-    if (typeof window !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    }
+    if (typeof window === "undefined" || !navigator.clipboard) return;
+    navigator.clipboard
+      .writeText(window.location.href)
+      .then(() => {
+        setCopied(true);
+        if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+        copyTimerRef.current = setTimeout(() => setCopied(false), 3000);
+      })
+      .catch(() => {});
   };
 
   return (
-    <main className="relative w-full min-h-dvh flex flex-col items-center justify-center p-6 text-(--text-main)">
+    <main
+      id="main-content"
+      className="relative w-full min-h-dvh flex flex-col items-center justify-center px-4 py-10 text-(--text-main)"
+    >
       <div
-        className="fixed inset-0 w-full h-dvh -z-50 pointer-events-none"
+        className="fixed inset-0 w-full h-lvh -z-50 pointer-events-none"
         style={{ background: "var(--retop-gradient)" }}
       />
 
-      <div className="relative w-full max-w-md bg-white/10 dark:bg-black/30 backdrop-blur-2xl border border-white/20 dark:border-white/10 rounded-3xl p-8 flex flex-col items-center text-center shadow-2xl">
-        <div className="flex items-center gap-1 mb-6">
-          <span className="font-bold text-3xl tracking-tight text-(--text-main)">re</span>
-          <span className="w-2.5 h-2.5 rounded-full bg-(--accent-main,var(--color-primary,#4C8DFF)) mt-2" />
+      <article className="relative w-full max-w-md rounded-3xl bg-(--bg-card) p-6 sm:p-8 flex flex-col items-center text-center gap-5">
+        <div className="flex flex-col items-center gap-3">
+          <div className="w-14 h-14 rounded-full bg-(--mtrl-sys-color-primary-container) text-(--mtrl-sys-color-on-primary-container) flex items-center justify-center">
+            <Groups className="w-7 h-7" />
+          </div>
+          <span className="px-3 py-1 rounded-full text-xs font-semibold tracking-wide bg-(--mtrl-sys-color-primary-container) text-(--mtrl-sys-color-on-primary-container)">
+            Friend invite
+          </span>
         </div>
 
-        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-primary/15 text-primary mb-3">
-          Friend Invite
-        </span>
-
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight mb-2 text-(--text-main)">
-          Join on Retop Friends
-        </h1>
-
-        <p className="text-(--text-muted) text-sm md:text-base leading-relaxed mb-6 font-medium">
-          Open this invite in Retop to connect your timetable and compare free slots.
-        </p>
+        <div className="flex flex-col gap-2">
+          <h1 className="font-title-base text-2xl sm:text-3xl text-(--text-main) leading-tight">
+            Join on Friends
+          </h1>
+          <p className="text-(--text-muted) text-sm sm:text-base leading-relaxed">
+            Add this friend in retop to share timetables, see who is free, and spot campus venues.
+          </p>
+        </div>
 
         {copied && (
-          <div className="w-full mb-6 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-            Invite link copied to clipboard for Retop!
+          <div
+            className="w-full px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-medium flex items-center justify-center gap-2"
+            style={{
+              backgroundColor: "var(--mtrl-sys-color-primary-container)",
+              color: "var(--mtrl-sys-color-on-primary-container)",
+            }}
+          >
+            <Check className="w-4 h-4 shrink-0" />
+            <span>Invite link copied — open retop to add.</span>
           </div>
         )}
 
         {redirecting && (
-          <p className="text-xs text-primary font-medium animate-pulse mb-4">
-            Opening Retop or redirecting to Google Play...
+          <p className="text-xs text-(--text-muted) font-medium">
+            Opening retop, or taking you to Google Play…
           </p>
         )}
 
-        <div className="w-full flex flex-col gap-3">
+        <div className="w-full flex flex-col gap-2.5 items-center pt-1">
           <a
             href={appSchemeUrl}
-            className="w-full py-3.5 px-6 rounded-2xl bg-(--accent-main,var(--color-primary,#4C8DFF)) hover:opacity-95 text-white font-bold text-base flex items-center justify-center transition-all shadow-lg shadow-primary/25 active:scale-[0.98]"
+            className="w-full py-3.5 px-6 rounded-full bg-(--accent) text-(--on-accent) hover:opacity-90 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 transition-opacity"
           >
-            Open Retop App
+            Open retop app
           </a>
 
           <a
             href={playStoreWithReferrer}
-            className="w-full py-3 px-6 rounded-2xl bg-white/10 dark:bg-white/5 hover:bg-white/20 border border-white/20 dark:border-white/10 text-(--text-main) font-semibold text-sm flex items-center justify-center transition-all active:scale-[0.98]"
+            className="w-full py-3 px-6 rounded-full bg-(--mtrl-sys-color-secondary-container) text-(--mtrl-sys-color-on-secondary-container) hover:opacity-90 font-semibold text-sm flex items-center justify-center gap-2.5 transition-opacity"
           >
-            Get Retop on Google Play
+            <PlayStoreIcon className="w-4 h-4 shrink-0" />
+            Get it on Google Play
           </a>
 
-          <button
-            type="button"
+          <Button
+            variant="text"
+            label={copied ? "Link copied" : "Copy invite link"}
             onClick={copyToClipboard}
-            className="text-xs text-(--text-muted) hover:text-(--text-main) mt-2 underline underline-offset-4 transition-colors"
-          >
-            Copy invite link manually
-          </button>
+          />
         </div>
-      </div>
+
+        {!d && (
+          <p className="text-xs text-(--text-muted) leading-relaxed">
+            No invite payload attached. Ask your friend to share their QR or link from Friends in retop.
+          </p>
+        )}
+      </article>
     </main>
   );
 }
@@ -115,8 +150,8 @@ export default function FriendsImportPage() {
   return (
     <Suspense
       fallback={
-        <div className="w-full h-dvh flex items-center justify-center text-sm font-medium text-muted">
-          Loading invite...
+        <div className="w-full min-h-dvh flex items-center justify-center text-sm font-medium text-(--text-muted)">
+          Loading invite…
         </div>
       }
     >

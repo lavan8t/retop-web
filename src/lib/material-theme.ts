@@ -1,8 +1,4 @@
-import {
-  themeFromSourceColor,
-  applyTheme,
-  argbFromHex,
-} from "@material/material-color-utilities";
+import { createScheme, applyScheme, tonalSpot } from "material/theme";
 
 export type ThemeMode = "light" | "dark" | "amoled";
 
@@ -44,7 +40,8 @@ export function updateAndroidThemeColor() {
 }
 
 /**
- * Applies a Material Design 3 theme based on a hex source color and mode.
+ * Applies a Material Design 3 theme based on a hex source color and mode,
+ * writing `--mtrl-sys-color-*` tokens onto the root element.
  */
 export function applyMaterialTheme(
   hexColor?: string,
@@ -57,27 +54,30 @@ export function applyMaterialTheme(
     currentMode = mode;
   }
 
-  const argb = argbFromHex(currentSourceHex);
-  const theme = themeFromSourceColor(argb);
-  const isDark = currentMode !== "light";
-
   if (typeof document === "undefined") return;
 
-  // Apply material theme tokens to document body
-  applyTheme(theme, { target: document.documentElement, dark: isDark });
+  const isDark = currentMode !== "light";
+  const root = document.documentElement;
+  const scheme = createScheme(currentSourceHex, {
+    variant: tonalSpot,
+    mode: isDark ? "dark" : "light",
+  });
 
-  // Set a data attribute so CSS can react to theme mode
-  document.documentElement.setAttribute("data-theme", currentMode);
+  applyScheme(scheme, root, { prefix: "mtrl" });
 
-  // Manually override surfaces for AMOLED to pure black
+  root.setAttribute("data-theme", currentMode);
+  root.setAttribute("data-theme-mode", isDark ? "dark" : "light");
+  root.classList.toggle("dark-theme", isDark);
+
+  // Override surfaces for AMOLED to pure black
   if (currentMode === "amoled") {
-    const root = document.documentElement;
-    root.style.setProperty("--md-sys-color-background", "#000000");
-    root.style.setProperty("--md-sys-color-surface", "#000000");
-    root.style.setProperty("--md-sys-color-surface-container", "#0a0a0a");
-    root.style.setProperty("--md-sys-color-surface-container-high", "#0f0f0f");
-    root.style.setProperty("--md-sys-color-surface-container-highest", "#141414");
-    root.style.setProperty("--md-sys-color-surface-container-low", "#050505");
+    root.style.setProperty("--mtrl-sys-color-background", "#000000");
+    root.style.setProperty("--mtrl-sys-color-surface", "#000000");
+    root.style.setProperty("--mtrl-sys-color-surface-container", "#0a0a0a");
+    root.style.setProperty("--mtrl-sys-color-surface-container-high", "#0f0f0f");
+    root.style.setProperty("--mtrl-sys-color-surface-container-highest", "#141414");
+    root.style.setProperty("--mtrl-sys-color-surface-container-low", "#050505");
+    root.style.setProperty("--mtrl-sys-color-surface-container-lowest", "#000000");
   }
 
   // Update Android theme color to match the bottommost gradient background color

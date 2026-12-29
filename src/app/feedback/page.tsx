@@ -1,19 +1,29 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Button, ButtonGroup, ButtonGroupItem, IconButton, TextField } from "material/react";
 import {
-  ArrowDownward,
-  ArrowUpward,
   ChatBubble,
-  Close,
-  Lightbulb,
   Lock,
+  Person,
   Public,
-  Send,
 } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { CHROME_STORE_URL, FIREFOX_ADDON_URL } from "@/lib/constants";
+
+const ICON_CLOSE =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 1 0-1.4 1.4l4.9 4.9-4.9 4.9a1 1 0 0 0 1.4 1.4l4.9-4.9 4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4Z"/></svg>';
+const ICON_UP =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a1 1 0 0 1 .7.3l7 7a1 1 0 0 1-1.4 1.4L13 7.4V19a1 1 0 1 1-2 0V7.4l-5.3 5.3a1 1 0 0 1-1.4-1.4l7-7A1 1 0 0 1 12 4Z"/></svg>';
+const ICON_DOWN =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20a1 1 0 0 1-.7-.3l-7-7a1 1 0 1 1 1.4-1.4l5.3 5.3V5a1 1 0 1 1 2 0v11.6l5.3-5.3a1 1 0 1 1 1.4 1.4l-7 7a1 1 0 0 1-.7.3Z"/></svg>';
+const ICON_BULB =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-1H9v1Zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2Z"/></svg>';
+const ICON_LOCK =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 1 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2Zm-7-2a2 2 0 1 1 4 0v2h-4V7Z"/></svg>';
+const ICON_SEND =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 20.85 12.92a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.09L3.5 10l9.5 2-9.5 2-1.49 5.31a1 1 0 0 0 1.39 1.09Z"/></svg>';
 
 const API_BASE = "https://retop-ops.retop-ops.workers.dev";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
@@ -312,179 +322,144 @@ export default function FeedbackPage() {
       />
       <Navbar chromeStoreUrl={CHROME_STORE_URL} firefoxAddonUrl={FIREFOX_ADDON_URL} animate={false} />
 
-      <section className="relative w-full max-w-3xl px-5 md:px-10 pt-36 md:pt-44 pb-28 z-20 flex flex-col gap-6 text-(--text-main)">
+      <section className="relative w-full max-w-3xl px-4 sm:px-6 md:px-10 pt-28 sm:pt-36 md:pt-44 pb-20 sm:pb-28 z-20 flex flex-col gap-6 sm:gap-8 text-(--text-main)">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/12 pb-5">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="min-w-0">
             <h1
-              className="font-hero-base text-4xl md:text-5xl leading-none mb-2"
+              className="font-hero-base text-4xl sm:text-5xl leading-none mb-2"
               style={{ fontVariationSettings: '"wdth" 125, "wght" 800, "GRAD" 100, "ROND" 100, "slnt" -10' }}
             >
               feedback.
             </h1>
-            <p className="text-(--text-muted) text-sm">
-              Public feature voting below, or send feedback directly to the developer.
+            <p className="text-(--text-muted) text-sm leading-relaxed">
+              Vote on feature requests below, or send feedback directly to the developer.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
-            <button
-              type="button"
+            <Button
+              variant="filled"
+              icon={ICON_BULB}
+              label="Suggest feature"
               onClick={() => openForm("public")}
-              style={{ backgroundColor: "var(--accent)", color: "var(--on-accent)" }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-semibold uppercase tracking-wide cursor-pointer hover:opacity-90 transition-opacity"
-            >
-              <Lightbulb className="w-4 h-4" />
-              Suggest feature
-            </button>
-            <button
-              type="button"
+            />
+            <Button
+              variant="tonal"
+              icon={ICON_LOCK}
+              label="Feedback"
               onClick={() => openForm("private")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-white/25 text-xs font-semibold uppercase tracking-wide text-(--text-main) cursor-pointer hover:border-white/50 transition-colors"
-            >
-              <Lock className="w-4 h-4" />
-              Feedback
-            </button>
+            />
           </div>
         </div>
 
         {/* Status notice */}
         {msg && (
           <div
-            className="flex items-center justify-between gap-3 px-4 py-3 rounded border text-sm"
+            className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl text-sm"
             style={{
-              borderColor: msg.ok ? "var(--accent)" : "rgba(255,255,255,0.28)",
-              backgroundColor: "rgba(255,255,255,0.04)",
+              backgroundColor: msg.ok
+                ? "var(--mtrl-sys-color-primary-container)"
+                : "var(--mtrl-sys-color-error-container)",
+              color: msg.ok
+                ? "var(--mtrl-sys-color-on-primary-container)"
+                : "var(--mtrl-sys-color-on-error-container)",
             }}
           >
-            <span>{msg.text}</span>
-            <button
-              type="button"
+            <span className="min-w-0 break-words">{msg.text}</span>
+            <IconButton
               aria-label="Dismiss message"
+              icon={ICON_CLOSE}
               onClick={() => setMsg(null)}
-              className="text-(--text-muted) hover:text-(--text-main) cursor-pointer"
-            >
-              <Close className="w-4 h-4" />
-            </button>
+            />
           </div>
         )}
 
-        {/* Composer (Material 2 flat outlined style) */}
+        {/* Composer */}
         {mode && (
-          <form onSubmit={handleSubmit} className="rounded border border-white/20 bg-black/25 p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-3 border-b border-white/12 pb-3">
-              <div className="flex items-center gap-2 text-sm font-medium">
+          <form onSubmit={handleSubmit} className="rounded-3xl bg-(--bg-card) p-4 sm:p-6 flex flex-col gap-4 min-w-0">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-sm font-medium min-w-0">
                 {mode === "private" ? (
                   <>
-                    <Lock className="w-4 h-4 shrink-0" style={{ color: "var(--accent)" }} />
-                    <span>Feedback</span>
-                    <span className="text-xs text-(--text-muted) font-normal">
-                      (sent directly to developer, not shown publicly)
-                    </span>
+                    <Lock className="w-4 h-4 shrink-0 text-(--accent)" />
+                    <span className="truncate">Private feedback</span>
                   </>
                 ) : (
                   <>
-                    <Public className="w-4 h-4 shrink-0" style={{ color: "var(--accent)" }} />
-                    <span>Public feature request</span>
-                    <span className="text-xs text-(--text-muted) font-normal">
-                      (visible to everyone for voting)
-                    </span>
+                    <Public className="w-4 h-4 shrink-0 text-(--accent)" />
+                    <span className="truncate">Public feature request</span>
                   </>
                 )}
               </div>
-              <button
-                type="button"
+              <IconButton
                 aria-label="Close form"
+                icon={ICON_CLOSE}
                 onClick={() => setMode(null)}
-                className="text-(--text-muted) hover:text-(--text-main) cursor-pointer"
-              >
-                <Close className="w-4 h-4" />
-              </button>
+              />
             </div>
 
-            <input
-              type="text"
+            <TextField
+              variant="outlined"
               required
-              minLength={4}
-              maxLength={100}
+              label={mode === "private" ? "Summary" : "Feature title"}
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={mode === "private" ? "Short summary" : "Feature title"}
-              className="w-full px-3.5 py-2.5 rounded bg-transparent border border-white/25 text-sm outline-none focus:border-(--accent)"
+              onInput={(e: CustomEvent<{ value?: string }>) => setTitle(String(e.detail?.value ?? ""))}
             />
-            <textarea
+            <TextField
+              variant="outlined"
+              type="multiline"
               required
-              minLength={10}
-              maxLength={1500}
               rows={4}
+              label={mode === "private" ? "Your feedback" : "Description"}
               value={body}
-              onChange={(e) => setBody(e.target.value)}
-              placeholder={
-                mode === "private"
-                  ? "Describe your feedback. Never include passwords or reg numbers."
-                  : "Describe the feature and why it helps. Never include personal info."
-              }
-              className="w-full px-3.5 py-2.5 rounded bg-transparent border border-white/25 text-sm outline-none focus:border-(--accent) resize-y"
+              onInput={(e: CustomEvent<{ value?: string }>) => setBody(String(e.detail?.value ?? ""))}
             />
-            <input
-              type="text"
-              maxLength={32}
+            <TextField
+              variant="outlined"
+              label="Name (optional)"
               value={author}
-              onChange={(e) => setAuthor(e.target.value)}
-              placeholder="Name (optional, defaults to Anonymous)"
-              className="w-full px-3.5 py-2 rounded bg-transparent border border-white/20 text-sm outline-none focus:border-(--accent)"
+              onInput={(e: CustomEvent<{ value?: string }>) => setAuthor(String(e.detail?.value ?? ""))}
             />
 
             {/* Human verification ONLY for creating a new feature request or private feedback */}
             <TurnstileBox key={`${mode}-${turnstileKey}`} onToken={setToken} />
 
-            <div className="flex justify-end gap-2 pt-1">
-              <button
-                type="button"
-                onClick={() => setMode(null)}
-                className="px-4 py-2 rounded text-xs font-semibold uppercase tracking-wide text-(--text-muted) hover:bg-white/5 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button variant="text" label="Cancel" onClick={() => setMode(null)} />
+              <Button
+                variant="filled"
                 type="submit"
                 disabled={submitting}
-                style={{ backgroundColor: "var(--accent)", color: "var(--on-accent)" }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded text-xs font-semibold uppercase tracking-wide cursor-pointer disabled:opacity-50"
-              >
-                <Send className="w-3.5 h-3.5" />
-                {submitting ? "Sending…" : mode === "private" ? "Send feedback" : "Post publicly"}
-              </button>
+                icon={ICON_SEND}
+                label={submitting ? "Sending…" : mode === "private" ? "Send feedback" : "Post publicly"}
+              />
             </div>
           </form>
         )}
 
-        {/* Public feature board header (M2 tabs) */}
-        <div className="flex items-center justify-between border-b border-white/12">
-          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-(--text-muted) font-medium py-2.5">
-            <Public className="w-4 h-4" />
-            <span>Feature requests ({visible.length})</span>
+        {/* Board header */}
+        <div className="flex items-center justify-between gap-3 pt-2">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-(--text-muted) font-medium min-w-0">
+            <Public className="w-4 h-4 shrink-0" />
+            <span className="truncate">Requests ({visible.length})</span>
           </div>
-          <div className="flex gap-1">
-            {(["top", "new"] as const).map((s) => {
-              const active = sort === s;
-              return (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setSort(s)}
-                  style={active ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
-                  className={`px-3 py-2.5 text-xs font-semibold uppercase tracking-wide border-b-2 cursor-pointer transition-colors ${
-                    active ? "" : "border-transparent text-(--text-muted) hover:text-(--text-main)"
-                  }`}
-                >
-                  {s}
-                </button>
-              );
-            })}
-          </div>
+          <ButtonGroup
+            variant="connected"
+            selection="single"
+            required
+            size="xs"
+            value={sort}
+            onChange={(e) => {
+              const next = e.detail?.value;
+              if (next === "top" || next === "new") setSort(next);
+            }}
+          >
+            <ButtonGroupItem value="top" label="Top" selected={sort === "top"} />
+            <ButtonGroupItem value="new" label="New" selected={sort === "new"} />
+          </ButtonGroup>
         </div>
 
-        {/* Simple flat M2 list */}
+        {/* Request list */}
         {loading ? (
           <p className="text-(--text-muted) text-sm py-8">Loading requests…</p>
         ) : visible.length === 0 ? (
@@ -492,127 +467,133 @@ export default function FeedbackPage() {
             No feature requests yet. Suggest the first one above.
           </p>
         ) : (
-          <div className="flex flex-col divide-y divide-white/12 border-b border-white/12">
+          <div className="flex flex-col gap-3">
             {visible.map((p) => {
               const isOpen = openPostId === p.id;
               const postComments = comments[p.id] ?? [];
+              const highlighted = p.status === "planned" || p.status === "shipped";
               return (
-                <article key={p.id} className="py-5 flex gap-4">
+                <article
+                  key={p.id}
+                  className="rounded-3xl bg-(--bg-card) p-4 sm:p-5 flex gap-3 sm:gap-4 min-w-0"
+                >
                   {/* Upvote / Downvote column */}
-                  <div className="flex flex-col items-center gap-1 shrink-0 pt-0.5 w-10">
-                    <button
-                      type="button"
+                  <div className="flex flex-col items-center gap-0.5 shrink-0 w-9 sm:w-10">
+                    <IconButton
+                      variant={p.userVote === 1 ? "filled" : "standard"}
+                      size="xs"
                       aria-label="Upvote"
+                      icon={ICON_UP}
+                      toggle
+                      selected={p.userVote === 1}
                       onClick={() => handleVote(p, 1)}
-                      style={
-                        p.userVote === 1
-                          ? { backgroundColor: "var(--accent)", color: "var(--on-accent)", borderColor: "var(--accent)" }
-                          : undefined
-                      }
-                      className={`w-9 h-8 rounded border flex items-center justify-center cursor-pointer transition-colors ${
-                        p.userVote === 1
-                          ? ""
-                          : "border-white/20 text-(--text-muted) hover:border-white/45 hover:text-(--text-main)"
-                      }`}
-                    >
-                      <ArrowUpward className="w-4 h-4" />
-                    </button>
-                    <span className="text-xs font-semibold tabular-nums py-0.5">{p.score}</span>
-                    <button
-                      type="button"
+                    />
+                    <span className="text-xs font-semibold tabular-nums leading-none py-0.5">{p.score}</span>
+                    <IconButton
+                      variant={p.userVote === -1 ? "tonal" : "standard"}
+                      size="xs"
                       aria-label="Downvote"
+                      icon={ICON_DOWN}
+                      toggle
+                      selected={p.userVote === -1}
                       onClick={() => handleVote(p, -1)}
-                      style={
-                        p.userVote === -1
-                          ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                          : undefined
-                      }
-                      className={`w-9 h-8 rounded border flex items-center justify-center cursor-pointer transition-colors ${
-                        p.userVote === -1
-                          ? "bg-white/10"
-                          : "border-white/20 text-(--text-muted) hover:border-white/45 hover:text-(--text-main)"
-                      }`}
-                    >
-                      <ArrowDownward className="w-4 h-4" />
-                    </button>
+                    />
                   </div>
 
                   {/* Content */}
-                  <div className="min-w-0 flex-1 flex flex-col gap-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider text-(--text-muted)">
+                  <div className="min-w-0 flex-1 flex flex-col gap-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-full bg-(--mtrl-sys-color-primary-container) text-(--mtrl-sys-color-on-primary-container) flex items-center justify-center shrink-0">
+                          <Person className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0 flex flex-col">
+                          <span className="text-sm font-semibold text-(--text-main) leading-tight truncate">
+                            {p.author}
+                          </span>
+                          <span className="text-[11px] text-(--text-muted) leading-tight truncate">
+                            {p.createdAtIst}
+                          </span>
+                        </div>
+                      </div>
                       <span
-                        className="px-2 py-0.5 rounded border border-white/15 font-medium"
-                        style={p.status === "planned" || p.status === "shipped" ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
+                        className="px-2 py-0.5 rounded-full text-[11px] uppercase tracking-wider font-medium shrink-0"
+                        style={{
+                          backgroundColor: highlighted
+                            ? "var(--mtrl-sys-color-primary-container)"
+                            : "var(--bg-elevated)",
+                          color: highlighted
+                            ? "var(--mtrl-sys-color-on-primary-container)"
+                            : "var(--text-muted)",
+                        }}
                       >
                         {p.status}
                       </span>
-                      <span className="normal-case tracking-normal">
-                        {p.author} · {p.createdAtIst}
-                      </span>
                     </div>
-                    <h2 className="text-base md:text-lg font-medium leading-snug">{p.title}</h2>
-                    <p className="text-sm text-(--text-muted) whitespace-pre-line leading-relaxed">
+                    <h2 className="text-base sm:text-lg font-medium leading-snug break-words">{p.title}</h2>
+                    <p className="text-sm text-(--text-muted) whitespace-pre-line leading-relaxed break-words">
                       {p.body}
                     </p>
-                    <div className="pt-1">
+                    <div className="pt-0.5">
                       <button
                         type="button"
                         onClick={() => toggleComments(p.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-(--text-muted) hover:text-(--text-main) cursor-pointer py-1"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-(--text-muted) hover:text-(--text-main) cursor-pointer py-1 transition-colors"
                       >
-                        <ChatBubble className="w-3.5 h-3.5" />
+                        <ChatBubble className="w-3.5 h-3.5 shrink-0" />
                         {isOpen ? "Hide comments" : `Comments (${p.commentCount})`}
                       </button>
                     </div>
 
                     {isOpen && (
-                      <div className="mt-2 pt-3 border-t border-white/10 flex flex-col gap-3">
+                      <div className="mt-2 flex flex-col gap-3">
                         {postComments.length === 0 ? (
                           <p className="text-xs text-(--text-muted)">No comments yet.</p>
                         ) : (
                           postComments.map((c) => (
-                            <div key={c.id} className="border-l-2 border-white/15 pl-3 py-0.5 text-sm">
-                              <div className="text-[11px] text-(--text-muted) mb-0.5">
-                                {c.author} · {c.createdAtIst}
+                            <div key={c.id} className="rounded-2xl bg-(--bg-elevated) px-3.5 py-3 text-sm min-w-0 flex flex-col gap-2">
+                              <div className="flex items-center gap-2 min-w-0">
+                                <div className="w-6 h-6 rounded-full bg-(--bg-card) text-(--text-muted) flex items-center justify-center shrink-0">
+                                  <Person className="w-3.5 h-3.5" />
+                                </div>
+                                <div className="min-w-0 flex flex-wrap items-baseline gap-x-2">
+                                  <span className="text-xs font-semibold text-(--text-main) truncate">{c.author}</span>
+                                  <span className="text-[11px] text-(--text-muted)">{c.createdAtIst}</span>
+                                </div>
                               </div>
-                              <div className="whitespace-pre-line">{c.body}</div>
+                              <div className="whitespace-pre-line break-words text-(--text-main)">{c.body}</div>
                             </div>
                           ))
                         )}
-                        <form onSubmit={(e) => handleComment(p.id, e)} className="flex flex-col gap-2 pt-1">
-                          <input
-                            type="text"
-                            maxLength={32}
+                        <form onSubmit={(e) => handleComment(p.id, e)} className="flex flex-col gap-3 pt-1">
+                          <TextField
+                            variant="outlined"
+                            label="Name (optional)"
                             value={cmtAuthorByPost[p.id] ?? ""}
-                            onChange={(e) =>
-                              setCmtAuthorByPost((prev) => ({ ...prev, [p.id]: e.target.value }))
+                            onInput={(e: CustomEvent<{ value?: string }>) =>
+                              setCmtAuthorByPost((prev) => ({ ...prev, [p.id]: String(e.detail?.value ?? "") }))
                             }
-                            placeholder="Name (optional)"
-                            className="px-3 py-2 rounded bg-transparent border border-white/20 text-xs outline-none focus:border-(--accent)"
                           />
-                          <textarea
+                          <TextField
+                            variant="outlined"
+                            type="multiline"
                             required
-                            minLength={2}
-                            maxLength={800}
                             rows={2}
+                            label="Comment"
                             value={cmtTextByPost[p.id] ?? ""}
-                            onChange={(e) =>
-                              setCmtTextByPost((prev) => ({ ...prev, [p.id]: e.target.value }))
+                            onInput={(e: CustomEvent<{ value?: string }>) =>
+                              setCmtTextByPost((prev) => ({ ...prev, [p.id]: String(e.detail?.value ?? "") }))
                             }
-                            placeholder="Add a comment…"
-                            className="px-3 py-2 rounded bg-transparent border border-white/20 text-sm outline-none focus:border-(--accent)"
                           />
                           {cmtMsg && <p className="text-xs text-(--text-muted)">{cmtMsg}</p>}
                           <div className="flex justify-end">
-                            <button
+                            <Button
+                              variant="tonal"
                               type="submit"
                               disabled={cmtSubmittingId === p.id}
-                              style={{ borderColor: "var(--accent)", color: "var(--accent)" }}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded border text-xs font-semibold uppercase tracking-wide cursor-pointer hover:bg-white/5 disabled:opacity-50"
-                            >
-                              <Send className="w-3 h-3" />
-                              Reply
-                            </button>
+                              icon={ICON_SEND}
+                              label="Reply"
+                            />
                           </div>
                         </form>
                       </div>

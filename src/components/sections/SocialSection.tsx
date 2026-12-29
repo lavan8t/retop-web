@@ -1,5 +1,6 @@
 "use client";
 
+import { Person } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
 import { socialCopy } from "@/content/copy";
 
 export default function SocialSection() {
@@ -17,20 +18,25 @@ export default function SocialSection() {
           </p>
         </div>
 
-        {/* Testimonial */}
-        <div className="bg-(--bg-card) border border-(--border-subtle) rounded-2xl p-5 sm:p-8 md:p-10 max-w-2xl text-left w-full flex flex-col gap-6 sm:gap-8 shadow-sm">
-          <p className="text-(--text-main) text-lg sm:text-xl md:text-2xl font-medium leading-relaxed ">
-            &ldquo;{socialCopy.quote}&rdquo;
-          </p>
-          <div className="flex flex-col gap-0.5">
-            <div className="text-base text-(--text-main) font-bold">{socialCopy.quoteAuthor}</div>
-            <div className="text-sm text-(--text-muted) font-medium">
-              {socialCopy.quoteContext}
+        {/* Review */}
+        <article className="bg-(--bg-card) rounded-3xl p-6 sm:p-8 max-w-xl text-left w-full flex flex-col gap-5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-(--mtrl-sys-color-primary-container) text-(--mtrl-sys-color-on-primary-container) flex items-center justify-center shrink-0">
+              <Person className="w-5 h-5" />
+            </div>
+            <div className="min-w-0 flex flex-col">
+              <span className="text-sm sm:text-base text-(--text-main) font-bold leading-snug truncate">
+                {socialCopy.quoteAuthor}
+              </span>
+              <span className="text-xs sm:text-sm text-(--text-muted) leading-snug truncate">
+                {socialCopy.quoteContext}
+              </span>
             </div>
           </div>
-        </div>
-
-
+          <p className="text-(--text-main) text-base sm:text-lg md:text-xl font-medium leading-relaxed">
+            {socialCopy.quote}
+          </p>
+        </article>
       </div>
     </section>
   );

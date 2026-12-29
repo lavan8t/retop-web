@@ -1,11 +1,8 @@
 "use client";
 
+import { ButtonGroup, ButtonGroupItem } from "material/react";
 import { useTheme } from "@/components/ThemeProvider";
-import {
-  Check,
-  DarkMode,
-  WbSunny,
-} from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
+import { Check } from "@nine-thirty-five/material-symbols-react/rounded/700/filled";
 
 // Same accent palette as the retop extension and Android app
 const COLORS = [
@@ -22,13 +19,15 @@ const COLORS = [
   { id: "lime",   hex: "#84cc16", label: "Lime" },
 ];
 
-const THEME_OPTIONS = [
-  { id: "light", label: "Light", Icon: WbSunny },
-  { id: "dark",  label: "Dark",  Icon: DarkMode },
-] as const;
+const SUN_ICON =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l1.41 1.41a1 1 0 1 1-1.41 1.42L4.22 5.64a1 1 0 0 1 0-1.42Zm12.73 12.73a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 1 1-1.42 1.42l-1.41-1.42a1 1 0 0 1 0-1.41ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM5.64 16.95a1 1 0 0 1 0 1.41l-1.42 1.42a1 1 0 1 1-1.41-1.42l1.41-1.41a1 1 0 0 1 1.42 0ZM19.78 4.22a1 1 0 0 1 0 1.42l-1.42 1.41a1 1 0 1 1-1.41-1.41l1.41-1.42a1 1 0 0 1 1.42 0Z"/></svg>';
+
+const MOON_ICON =
+  '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.3 3a9 9 0 1 0 8.7 11.4 7 7 0 0 1-8.7-11.4Z"/></svg>';
 
 export default function ThemesSection() {
   const { themeMode, setThemeMode, accentName, setAccent } = useTheme();
+  const activeMode = themeMode === "light" ? "light" : "dark";
 
   return (
     <section className="relative w-full max-w-6xl px-4 sm:px-6 md:px-12 py-16 md:py-24 z-20">
@@ -37,34 +36,34 @@ export default function ThemesSection() {
           <h2 className="font-title-base text-3xl sm:text-4xl md:text-5xl text-(--text-main) leading-tight">
             Pick your theme.
           </h2>
-          <p className="text-(--text-muted) text-sm sm:text-base leading-relaxed">
-            Same accent colors as the extension and app, with light and dark modes.
-          </p>
         </div>
 
         {/* Laid directly on the surface — no heavy card */}
         <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-2">
-            {THEME_OPTIONS.map(({ id, label, Icon }) => {
-              const isActive =
-                themeMode === id || (id === "dark" && themeMode !== "light");
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setThemeMode(id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer border transition-colors ${
-                    isActive
-                      ? "bg-(--accent) text-(--on-accent) border-(--accent)"
-                      : "bg-transparent border-white/15 text-(--text-muted) hover:text-(--text-main)"
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+          <ButtonGroup
+            variant="connected"
+            selection="single"
+            required
+            size="s"
+            value={activeMode}
+            onChange={(e) => {
+              const next = e.detail?.value;
+              if (next === "light" || next === "dark") setThemeMode(next);
+            }}
+          >
+            <ButtonGroupItem
+              value="light"
+              label="Light"
+              icon={SUN_ICON}
+              selected={activeMode === "light"}
+            />
+            <ButtonGroupItem
+              value="dark"
+              label="Dark"
+              icon={MOON_ICON}
+              selected={activeMode === "dark"}
+            />
+          </ButtonGroup>
 
           <div className="flex flex-wrap gap-2.5 max-w-sm">
             {COLORS.map((c) => {

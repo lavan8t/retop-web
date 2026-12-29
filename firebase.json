@@ -14,7 +14,7 @@
         "headers": [
           {
             "key": "Content-Security-Policy",
-            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://retop-ops.retop-ops.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+            "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://retop-ops.retop-ops.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
           },
           {
             "key": "X-Frame-Options",
@@ -71,6 +71,16 @@
         "source": "/d/",
         "destination": "https://play.google.com/store/apps/details?id=com.kd.retop",
         "type": 302
+      },
+      {
+        "source": "/circles",
+        "destination": "/friends/import/",
+        "type": 301
+      },
+      {
+        "source": "/circles/",
+        "destination": "/friends/import/",
+        "type": 301
       }
     ],
     "rewrites": [
