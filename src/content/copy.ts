@@ -274,7 +274,7 @@ export const footerCopy = {
 
 export const privacyCopy = {
   title: "Privacy policy",
-  lastUpdated: "Revision from December 26, 2026.",
+  lastUpdated: "Revision from January 2, 2027.",
   sections: [
     {
       title: "Overview and scope",
@@ -297,8 +297,10 @@ export const privacyCopy = {
         "Calendar events: class slots and exams read from local storage and pushed to your primary Google Calendar when sync is on. Processor: Google. Used to keep your schedule in one place.",
         "Shared timetable bundles: the details you choose to put in a QR code or link. Given directly to the person you share it with, never uploaded to a server.",
         "Circular text: academic circular PDFs are read on your device with ML Kit. Local only. Used to add holiday and day-order events to your calendar view.",
-        "Aggregate usage analytics: release builds may send aggregate app-usage events to Google Analytics (GA4), including campus, batch, and branch dimensions and device model and OS information. Processor: Google. No personal information (PII) is sent: no names, registration numbers, academic records, or free-text content.",
-        "Crash reports: if you choose to submit one, a scrubbed crash report with no personal information is sent to retop's Cloudflare-hosted service (Cloudflare Workers and Durable Objects). Only the latest 50 crash reports are kept. Operator alerts for new crash reports are sent via Discord.",
+        "Aggregate usage analytics (Android app): release builds may send aggregate app-usage events to Google Analytics (GA4), including campus, batch, and branch dimensions and device model and OS information. Processor: Google. No personal information (PII) is sent: no names, registration numbers, academic records, or free-text content.",
+        "Anonymous extension usage statistics (browser extension, separate from Android): enabled by default with an opt-out toggle in Settings (Display & Privacy Preferences). Sends a random, resettable install ID (stored only in browser storage and cleared when you opt out), browser family, extension version, campus, cohort (batch year and branch code only), event and parser-error counts, and a transient IP address hashed with a daily rotating salt to retop's Cloudflare Workers and Durable Objects service (not GA4). Daily stats are kept for 35 days and daily salts are purged within 2 days. Zero PII is sent: no names, passwords, registration numbers, emails, phones, cookies, tokens, raw IPs, or raw VTOP HTML.",
+        "Crash reports: on Android, scrubbed crash reports are sent only when you confirm. In the browser extension, scrubbed crash and error reports are enabled by default with a separate opt-out toggle in Settings (Display & Privacy Preferences). Reports are scrubbed on-device before submission (stripping registration numbers, emails, phones, credentials, tokens, cookies, extension UUIDs, local paths, and HTML) and stored on Cloudflare Workers and Durable Objects. At most the latest 50 Android reports and 50 extension reports are kept separately. Operator alerts for new crash reports are sent via Discord.",
+        "Signed remote configuration (browser extension and Android): clients fetch signed JSON configuration files from getretop.web.app/remote/v1/ (verified with ECDSA P-256 signatures, no remote code execution) to apply endpoint patches and feature kill switches.",
         "Feedback portal: titles, descriptions, an optional display name, comments, and votes you submit on this website are stored by the Cloudflare-hosted feedback service. Public posts are visible to everyone; private feedback and bug reports go only to the developer. The portal keeps at most the latest 200 public posts and 200 private posts.",
       ],
     },
@@ -357,16 +359,25 @@ export const privacyCopy = {
       ],
     },
     {
-      title: "Analytics (GA4)",
+      title: "Browser extension usage statistics (separate from Android)",
       paragraphs: [
-        "Release builds may use Google Analytics (GA4) to send aggregate usage events, such as which features are opened and whether sync succeeds. Events include campus, batch, and branch dimensions and device model and OS information, so usage can be broken down in aggregate.",
+        "The retop browser extension does not use Google Analytics (GA4). To count active installs accurately behind shared campus and hostel Wi-Fi networks, it sends zero-PII aggregate usage pings to retop's Cloudflare Workers and Durable Objects endpoint (retop-ops.retop-ops.workers.dev) by default.",
+        "Each ping includes a randomly generated install ID (reset and cleared when you opt out or clear extension storage), browser family (Chrome, Firefox, or other), extension version, campus, cohort (2-digit batch year and branch code only), and event name (such as dashboard open, login success, sync ok, or parser error module). Raw IPs are never stored; the server hashes them with a daily rotating salt (salts purged within 2 days) and retains daily aggregate counts for 35 days.",
+        "You can opt out at any time under Settings > Display & Privacy Preferences > Anonymous Usage Stats. Passwords, registration numbers, emails, phone numbers, cookies, tokens, and raw VTOP HTML are never transmitted.",
+      ],
+    },
+    {
+      title: "Analytics (Android GA4)",
+      paragraphs: [
+        "Release builds of the Android app may use Google Analytics (GA4) to send aggregate usage events, such as which features are opened and whether sync succeeds. Events include campus, batch, and branch dimensions and device model and OS information, so usage can be broken down in aggregate.",
         "GA4 receives no personal information from retop: no names, email addresses, registration numbers, passwords, academic records, or text you type into the app. Google is the processor for this data.",
       ],
     },
     {
       title: "Crash reports",
       paragraphs: [
-        "retop asks before sending a crash report, and nothing is sent unless you confirm. Reports are scrubbed of personal information on your device before submission, and are stored on Cloudflare Workers and Durable Objects. Only the latest 50 crash reports are kept; older ones are discarded.",
+        "On Android, retop asks before sending a crash report, and nothing is sent unless you confirm. In the browser extension, scrubbed crash and error reports (error class, scrubbed stack trace, screen/module name, campus, browser, and version) are enabled by default and can be turned off separately under Settings > Display & Privacy Preferences > Crash & Error Reports.",
+        "All reports are scrubbed of personal information before submission and again server-side, stripping registration numbers, emails, phones, credentials, tokens, cookies, extension UUIDs, local file paths, and HTML. Reports are stored on Cloudflare Workers and Durable Objects with separate ring buffers keeping at most the latest 50 Android reports and 50 extension reports.",
       ],
     },
     {
@@ -442,7 +453,8 @@ export const privacyCopy = {
         "Circular text cache: extracted events are kept on your device until you clear the app's data.",
         "Google access: revoke retop at any time at https://myaccount.google.com/permissions by selecting Remove Access.",
         "Analytics: aggregate GA4 events are retained by Google under Google's retention settings and contain no personal information.",
-        "Crash reports: only the latest 50 scrubbed, consent-based reports are kept on Cloudflare.",
+        "Browser extension usage stats: daily aggregate records are purged after 35 days on Cloudflare, and daily salts within 2 days. Turn off Anonymous Usage Stats in Settings to stop pings and clear the stored random install ID.",
+        "Crash reports: at most the latest 50 scrubbed Android reports (consent-based) and 50 scrubbed extension reports (opt-out in Settings) are kept separately on Cloudflare.",
         "Feedback portal: at most the latest 200 public posts and 200 private posts are kept on Cloudflare. Contact the developer to request removal of a post you submitted.",
       ],
     },

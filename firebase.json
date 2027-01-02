@@ -101,6 +101,10 @@
         "destination": "/remote/v1/runtime_flags.json"
       },
       {
+        "source": "/remote/v1/extension_flags.json",
+        "destination": "/remote/v1/extension_flags.json"
+      },
+      {
         "source": "/feedback",
         "destination": "/feedback/index.html"
       },
